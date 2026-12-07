@@ -540,5 +540,324 @@
         ]
       }
     ]
+  },
+  {
+    "id": "greek-1213",
+    "week": "대림절 세 번째 주일",
+    "scripture": "요한복음 1:6-8, 19-28",
+    "verses": [
+      {
+        "num": "1:6",
+        "greek": "Ἐγένετο* ἄνθρωπος / ἀπεσταλμένος** παρὰ*** θεοῦ, / ὄνομα****αὐτῷ Ἰωάννης·",
+        "summary": "하나님으로부터 보냄 받은 사람이 나타났다. 그 사람의 이름은 요한이었다.",
+        "note": "*직.2과.중(디포).3단 γίνομαι(되다, 일어나다) **분.현완.수.주.남단 (ἀποστέλλω 보내다), ἀπό~로부터+στέλλω보내다 ***전치사 παρὰ+속격~부터 ****명.주.중단 (ὄνομα 이름)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "하나님께서 보내신 사람이 있었다. 그 이름은 요한이었다."
+          },
+          {
+            "label": "새한글",
+            "text": "어떤 사람이 나타났다. 하나님이 보내신 사람인데, 이름은 요한이다."
+          },
+          {
+            "label": "NIV",
+            "text": "There was a man sent from God whose name was John."
+          },
+          {
+            "label": "KJV",
+            "text": "There was a man sent from God, whose name was John."
+          }
+        ]
+      },
+      {
+        "num": "1:7",
+        "greek": "οὗτος ἦλθεν εἰς μαρτυρίαν*, / ἵνα** μαρτυρήσῃ*** περὶ τοῦ φωτός,**** / ἵνα πάντες* πιστεύσωσιν** / δι’*** αὐτοῦ.",
+        "summary": "이 사람은 증언하기 위하여 왔다. 이 사람은 빛에 관하여 증언하기 위하여 왔다. 모든 사람들이 그의 증언을 통하여 신앙하게 하기 위하여 왔다.",
+        "note": "*명.목.여단 (μαρτυρία 증언), εἰς+대격~을 위하여 **종속접속사 ἵνα+가정법~하도록, 하기 위하여 ***가.과.능.3단 (μαρτυρέω 증언하다) ****명.소.중단 (φῶς 빛), περὶ+속격~관하여, 대하여 *형.주.남복 (πᾶς 모든) **직.과.능.3복(πιστεύω 신앙하다, 믿다) ***전치사 διά+속격~을 통하여",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그 사람은 그 빛을 증언하러 왔으니, 자기를 통하여 모든 사람을 믿게 하려는 것이었다."
+          },
+          {
+            "label": "새한글",
+            "text": "이 사람이 온 것은 증언하기 위해서였다. 그 빛에 대해 증언하여, 자기를 통해 모든 사람이 믿게 하려는 것이었다."
+          },
+          {
+            "label": "NIV",
+            "text": "He came as a witness to testify concerning that light, so that through him all might believe."
+          },
+          {
+            "label": "KJV",
+            "text": "The same came for a witness, to bear witness of the Light, that all men through him might believe."
+          }
+        ]
+      },
+      {
+        "num": "1:8",
+        "greek": "οὐκ ἦν* ἐκεῖνος** τὸ φῶς, / ἀλλ’ ἵνα μαρτυρήσῃ περὶ τοῦ φωτός.",
+        "summary": "그는 그 빛이 아니었다. 오롯이 그는 그 빛에 관하여 증언하도록 보냄 받은 사람이었다.",
+        "note": "*직.미완료.능.3단 (εἰμί 이다, 있다), οὐκ+ἦν~이 아니었다 **지시대명사.주.남단 (ἐκεῖνος 그, 그 사람)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그 사람은 빛이 아니었다. 그는 그 빛을 증언하러 왔을 따름이다."
+          },
+          {
+            "label": "새한글",
+            "text": "이 사람은 그 빛이 아니었다. 그 빛에 대해 증언하러 온 것이었다."
+          },
+          {
+            "label": "NIV",
+            "text": "He himself was not the light; he came only as a witness to the light."
+          },
+          {
+            "label": "KJV",
+            "text": "He was not that Light, but was sent to bear witness of that Light."
+          }
+        ]
+      },
+      {
+        "num": "1:19",
+        "greek": "Καὶ αὕτη ἐστὶν ἡ μαρτυρία τοῦ Ἰωάννου /ὅτε*/ἀπέστειλαν οἱ Ἰουδαῖοι**ἐξ Ἱεροσολύμων / ἱερεῖς*** καὶ Λευίτας / ἵνα ἐρωτήσωσιν**** αὐτόν· / Σὺ τίς* εἶ;",
+        "summary": "그리고 이것이 요한의 증언이다. 유대인들이 예루살렘으로부터 제사장들과 레위인들을 보내어 ‘당신은 누구입니까’라고 요한에게 물어 보도록 하였을 때이다.",
+        "note": "*불변접속사(시간) (ὅτε~할 때, 하였을 때, 언제) **형.주.남복 (Ἰουδαῖος 유대인) ***명.목.남복 (ἱερεύς 제사장) ****가.과.능.3복 (ἐρωτάω 묻다) *의문대명사.주.남2단 (τίς 누구, 무엇?)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "유대 사람들이 예루살렘에서 제사장들과 레위 지파 사람들을 [요한에게] 보내어서 “당신은 누구요?” 하고 물어 보게 하였다. 그 때에 요한의 증언은 이러하였다."
+          },
+          {
+            "label": "새한글",
+            "text": "이것은 요한의 증언이다. 유대아 사람들이 예루살렘에서 제사장들과 레위 사람들을 요한한테 보내어 “선생은, 선생은 누구십니까?” 하고 물어보게 했을 때 일이다."
+          },
+          {
+            "label": "NIV",
+            "text": "Now this was John’s testimony when the Jewish leaders in Jerusalem sent priests and Levites to ask him who he was."
+          },
+          {
+            "label": "KJV",
+            "text": "And this is the record of John, when the Jews sent priests and Levites from Jerusalem to ask him, Who art thou?"
+          }
+        ]
+      },
+      {
+        "num": "1:20",
+        "greek": "καὶ ὡμολόγησεν* / καὶ οὐκ ἠρνήσατο,** / καὶ ὡμολόγησεν / ὅτι***Ἐγὼ οὐκ εἰμὶ ὁ χριστός.",
+        "summary": "그는 한결같이 말하며 부인하지 않았다. 그는 ‘나는 그리스도가 아니오’라고 한결같이 말했다.",
+        "note": "*직.과.능.3단 (ὁμολογέω 인정하다, 한결같이 말하다), ὁμός같은+λέγω말하다 **직.과.중간태.3단 (ἀρνέομαι 부인하다, 거부하다) ***종속접속사 (ὅτι ~라는 것, 왜냐하면, 때문에)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그는 거절하지 않고 고백하였다. “나는 그리스도가 아니오” 하고 그는 고백하였다."
+          },
+          {
+            "label": "새한글",
+            "text": "그가 솔직하게 털어놓았고, 부인하지 않았다. 솔직하게 털어놓기를 “나 자신은 그리스도가 아닙니다.” 하고 말했다."
+          },
+          {
+            "label": "NIV",
+            "text": "He did not fail to confess, but confessed freely, “I am not the Messiah.”"
+          },
+          {
+            "label": "KJV",
+            "text": "And he confessed, and denied not; but confessed, I am not the Christ."
+          }
+        ]
+      },
+      {
+        "num": "1:21",
+        "greek": "καὶ ἠρώτησαν αὐτόν· / Τί* οὖν; / σὺ Ἠλίας εἶ; / καὶ λέγει· / Οὐκ εἰμί. / Ὁ προφήτης** εἶ σύ; / καὶ ἀπεκρίθη·*** / Οὔ.",
+        "summary": "그러자 그들이 요한에게 물었다. “그러면 뭡니까? 당신이 엘리야입니까?” 요한이 말한다. “나는 아니오.” “당신이 그 예언자입니까?” 요한이 대답했다. “아니오.”",
+        "note": "*의문대명사.주(대).중단 (Τί 무엇, 무엇을) **명.주.남단 (προφήτης 예언자) ***직.과.수.남단 (ἀποκρίνομαι 대답하다)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그들이 다시 요한에게 물었다. “그러면, 당신은 누구란 말이오? 엘리야요?” 요한은 “아니오” 하고 대답하였다. “당신은 그 예언자요?” 하고 그들이 물으니, 요한은 “아니오” 하고 대답하였다."
+          },
+          {
+            "label": "새한글",
+            "text": "그러자 그들이 요한에게 물었다. “그러면 뭡니까? 바로 선생이 엘리야입니까?” 요한이 말한다. “나는 아닙니다.” “그러면 바로 선생이 그 예언자입니까?” 요한이 대답했다. “아닙니다.”"
+          },
+          {
+            "label": "NIV",
+            "text": "They asked him, “Then who are you? Are you Elijah?” He said, “I am not.” “Are you the Prophet?” He answered, “No.”"
+          },
+          {
+            "label": "KJV",
+            "text": "And they asked him, What then? Art thou Elias? And he saith, I am not. Art thou that prophet? And he answered, No."
+          }
+        ]
+      },
+      {
+        "num": "1:22",
+        "greek": "εἶπαν οὖν αὐτῷ· / Τίς εἶ; / ἵνα ἀπόκρισιν* δῶμεν** / τοῖς πέμψασιν*** ἡμᾶς· / τί λέγεις περὶ σεαυτοῦ;****",
+        "summary": "그러므로 그들이 요한에게 말했다. “당신은 누구요? 우리가 우리를 보낸 이들에게 대답할 수 있도록, ‘당신은 스스로에 대하여 무엇이라고 말하겠소?’”",
+        "note": "*명.대.여단 (ἀπόκρισις 대답, 응답) **가.과.능.1복 (δίδωμι 주다) ***분.과.능.여격.남복 (πέμπω 보내다) ****인칭대명서.소.남2단 (σεαυτοῦ 너 자신의)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그래서 그들이 말하였다. “그러면, 당신은 누구란 말이오? 우리를 보낸 사람들에게 대답할 말을 좀 해주시오. 당신은 자신을 무엇이라고 말하시오?”"
+          },
+          {
+            "label": "새한글",
+            "text": "그래서 그들이 요한에게 물었다. “선생은 누구십니까? 우리를 보낸 분들에게 답할 수 있게 해 주세요. 선생은 스스로에 대해 뭐라고 말씀하시겠습니까?”"
+          },
+          {
+            "label": "NIV",
+            "text": "Finally they said, “Who are you? Give us an answer to take back to those who sent us. What do you say about yourself?”"
+          },
+          {
+            "label": "KJV",
+            "text": "Then said they unto him, Who art thou? that we may give an answer to them that sent us. What sayest thou of thyself?"
+          }
+        ]
+      },
+      {
+        "num": "1:23",
+        "greek": "ἔφη·* / Ἐγὼ φωνὴ βοῶντος** ἐν τῇ ἐρήμῳ· / Εὐθύνατε*** τὴν ὁδὸν κυρίου, / καθὼς****εἶπεν Ἠσαΐας* ὁ προφήτης.",
+        "summary": "요한이 말하였다. “나는 광야에서 외치는 사람의 소리요. ‘너희는 주님의 길을 곧게 하라.’ 예언자 이사야가 말한 것처럼 말이오.”",
+        "note": "*직.미완료.능.3단 (φημί 말하다, 이야기하다) **분.현.능.소.남단 (βοάω 외치다) ***명.과.능.2복 (εὐθύνω 곧게하다, 평탄하게하다) ****종속접속사 (καθὼς ~와 같이, 대로, 처럼) *명.주.남단 (Ἠσαΐας 이사야)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "요한이 대답하였다. “예언자 이사야가 말한 대로, 나는 ‘광야에서 외치는 이의 소리’요. ‘너희는 주님의 길을 곧게 하여라’ 하고 말이오.”"
+          },
+          {
+            "label": "새한글",
+            "text": "요한이 이렇게 말했다. “나야말로 ‘광야에서 외치는 이의 소리’입니다. ‘너희는 곧게 하여라, 주님의 길을.’ 하고요. 예언자 이사야가 말했던 대로 말입니다.”"
+          },
+          {
+            "label": "NIV",
+            "text": "John replied in the words of Isaiah the prophet, “I am the voice of one calling in the wilderness, ‘Make straight the way for the Lord.’”"
+          },
+          {
+            "label": "KJV",
+            "text": "He said, I am the voice of one crying in the wilderness, Make straight the way of the Lord, as said the prophet Esaias."
+          }
+        ]
+      },
+      {
+        "num": "1:24",
+        "greek": "Καὶ ἀπεσταλμένοι ἦσαν* ἐκ τῶν Φαρισαίων.**",
+        "summary": "그런데 그들은 바리새파 사람들 가운데서 보냄 받은 자들이었다.",
+        "note": "*직.미완료.능.3복 (εἰμί 이다, 있다) **명.소.남복 (Φαρισαῖος 바리새파 사람)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그들은 바리새파 사람들이 보낸 사람들이었다."
+          },
+          {
+            "label": "새한글",
+            "text": "그들은 바리새파 사람들 중에서 보냄을 받은 사람들이었다."
+          },
+          {
+            "label": "NIV",
+            "text": "Now the Pharisees who had been sent"
+          },
+          {
+            "label": "KJV",
+            "text": "And they which were sent were of the Pharisees."
+          }
+        ]
+      },
+      {
+        "num": "1:25",
+        "greek": "καὶ ἠρώτησαν* αὐτὸν / καὶ εἶπαν αὐτῷ· / οὖν Τί βαπτίζεις** / εἰ*** σὺ οὐκ εἶ****ὁ χριστὸς / οὐδὲ* Ἠλίας οὐδὲ ὁ προφήτης;",
+        "summary": "그들이 요한에게 따져 물으며 말했다. “그러면 어떻게 당신이 세례를 베풉니까? 만일 당신이 그리스도가 아니고, 엘리야도 아니고, 예언자도 아니라면 말이오.”",
+        "note": "*직.과.능.3복 (ἐρωτάω 묻다) **직.현.능.2단 (βαπτίζω 세례를 베풀다) ***종속접속사 (εἰ 만일~라면) ****직.현.능.2단 (εἰμί 이다, 있다) *등위접속사 (οὐ~아니다+δέ그러나) ~도 아니다",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그들이 또 요한에게 물었다. “당신이 그리스도도 아니고, 엘리야도 아니고, 그 예언자도 아니면, 어찌하여 세례를 주시오?”"
+          },
+          {
+            "label": "새한글",
+            "text": "그들이 요한에게 물어보았다. “그러면 선생은 왜 세례를 주십니까? 선생 자신이 그리스도도 엘리야도 그 예언자도 아니시면요.”"
+          },
+          {
+            "label": "NIV",
+            "text": "questioned him, “Why then do you baptize if you are not the Messiah, nor Elijah, nor the Prophet?”"
+          },
+          {
+            "label": "KJV",
+            "text": "And they asked him, and said unto him, Why baptizest thou then, if thou be not that Christ, nor Elias, neither that prophet?"
+          }
+        ]
+      },
+      {
+        "num": "1:26",
+        "greek": "ἀπεκρίθη αὐτοῖς ὁ Ἰωάννης / λέγων· / Ἐγὼ βαπτίζω ἐν ὕδατι·* / μέσος** ὑμῶν ἕστηκεν*** / ὃν ὑμεῖς οὐκ οἴδατε,****",
+        "summary": "요한이 그들에게 대답하여 말한다. “나는 물로 세례를 줍니다. 그런데 여러분 가운데 그분이 이미 서계시오. 여러분이 보고도 알 수 없었던 그 분이오.”",
+        "note": "*명.여격.중단 (ὕδωρ 물) **형.주.남단 (μέσος 가운데) ***직.현완.능.3단 (ἵστημι 서다, 서게하다) ****직.현완.능.2복 (οἶδα 알았다), εἴδω보다 → εἶδον보았다 = οἶδα알았다",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "요한이 대답하였다. “나는 물로 세례를 주오. 그런데 여러분 가운데 여러분이 알지 못하는 이가 한 분 서 계시오."
+          },
+          {
+            "label": "새한글",
+            "text": "요한이 그들에게 대답했다. “나는, 물로 세례를 줍니다. 그런데 여러분 가운데 어떤 분이 서 계십니다. 여러분으로서는 알지 못하는 분이십니다."
+          },
+          {
+            "label": "NIV",
+            "text": "“I baptize with water,” John replied, “but among you stands one you do not know."
+          },
+          {
+            "label": "KJV",
+            "text": "John answered them, saying, I baptize with water: but there standeth one among you, whom ye know not;"
+          }
+        ]
+      },
+      {
+        "num": "1:27",
+        "greek": "ὁ ὀπίσω* μου ἐρχόμενος,** / οὗ οὐκ εἰμὶ〔ἐγὼ〕ἄξιος*** / ἵνα λύσω****αὐτοῦ τὸν ἱμάντα* τοῦ ὑποδήματος.",
+        "summary": "“그분은 내 뒤로 오시는 분이오. 나는 그분의 신발 끈을 풀기에도 합당하지 않소.”",
+        "note": "*전치사(부사) (ὀπίσω 뒤에서-공간적으로) **분.현.수(디포).주.남단 (ἔρχομαι 오다, 가다) ***형.주.남단 (ἄξιος 합당하다, 마땅하다) ****가.과.능.1단 (λύω 풀다) *명.목.남단 (ἱμάς 끈, 가죽 끈)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그는 내 뒤에 오시는 분이지만, [나는] 그분의 신발 끈을 풀 만한 자격도 없소.”"
+          },
+          {
+            "label": "새한글",
+            "text": "내 뒤에 오시는 분인데, 나 자신은 그분의 샌들끈을 풀어 드리기에도 부족한 사람입니다.”"
+          },
+          {
+            "label": "NIV",
+            "text": "He is the one who comes after me, the straps of whose sandals I am not worthy to untie.”"
+          },
+          {
+            "label": "KJV",
+            "text": "He it is, who coming after me is preferred before me, whose shoe's latchet I am not worthy to unloose."
+          }
+        ]
+      },
+      {
+        "num": "1:28",
+        "greek": "ταῦτα ἐν Βηθανίᾳ ἐγένετο* /πέραν**τοῦ Ἰορδάνου, /ὅπου*** ἦν****βαπτίζων ὁ Ἰωάννης.",
+        "summary": "이 일들은 요단강 건너편 베다니에서 일어났다. 요한이 세례를 베풀고 있었던 곳이었다.",
+        "note": "*직.2과.중(디포).3단 γίνομαι(되다, 일어나다) **전치사 (πέραν 건너편, 맞은 편)+속격 ***접속사(부사) (ὅπου~하는 곳) ****직.미완료.능.3단 (εἰμί 이다, 있다)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "이것은 요한이 세례를 주던 요단 강 건너편 베다니에서 일어난 일이다."
+          },
+          {
+            "label": "새한글",
+            "text": "이런 일들이 일어난 것은 요르단 건너편 베다니에서였다. 요한이 세례를 주고 있던 곳이었다."
+          },
+          {
+            "label": "NIV",
+            "text": "This all happened at Bethany on the other side of the Jordan, where John was baptizing."
+          },
+          {
+            "label": "KJV",
+            "text": "These things were done in Bethabara beyond Jordan, where John was baptizing."
+          }
+        ]
+      }
+    ]
   }
 ]
