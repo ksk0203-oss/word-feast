@@ -859,5 +859,324 @@
         ]
       }
     ]
+  },
+  {
+    "id": "greek-1220",
+    "week": "대림절 네 번째 주일",
+    "scripture": "누가복음 1:26-38",
+    "verses": [
+      {
+        "num": "1:26",
+        "greek": "Ἐν δὲ* τῷ μηνὶ τῷ ἕκτῳ** ἀπεστάλη*** ὁ ἄγγελος Γαβριὴλ**** / ἀπὸ* τοῦ θεοῦ / εἰς πόλιν τῆς Γαλιλαίας / ᾗ** ὄνομα Ναζαρὲθ***",
+        "summary": "그런데 여섯째 달에 가브리엘 천사가 하나님으로부터 ‘그곳 이름이 나사렛’인 갈릴리의 마을로 보냄을 받았다.",
+        "note": "*등위접속사 (δὲ 그런데, 이제, 그러나), 앞 단락으로부터 화제전환 **서수형용사.여.중단 (ἕκτος 여섯의) ***직.과.수.3단 (ἀποστέλλω보내다), ἀπό~로부터+στέλλω보내다 ****고유불변화명사 (Γαβριὴλ 가브리엘천사), גַּבְרִיאֵל 하나님은 나의 힘 *전치사 ἀπὸ~부터+τοῦ θεοῦ속격 **관계대명사.여.여성단수 (ὅς그곳) ***고유불변화사지명 (Ναζαρέθ 나자렛 마을)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그 뒤로 여섯 달이 되었을 때에, 하나님께서 천사 가브리엘을 갈릴리 지방의 나사렛 동네로 보내시어,"
+          },
+          {
+            "label": "새한글",
+            "text": "여섯째 달에 천사 가브리엘을 하나님이 갈릴래아의 도시로 보내셨다. 그곳 이름은 나사렛이었다."
+          },
+          {
+            "label": "NIV",
+            "text": "In the sixth month of Elizabeth’s pregnancy, God sent the angel Gabriel to Nazareth, a town in Galilee,"
+          },
+          {
+            "label": "KJV",
+            "text": "And in the sixth month the angel Gabriel was sent from God unto a city of Galilee, named Nazareth,"
+          }
+        ]
+      },
+      {
+        "num": "1:27",
+        "greek": "πρὸς παρθένον* / ἐμνηστευμένην** ἀνδρὶ / ᾧ ὄνομα Ἰωσὴφ ἐξ οἴκου Δαυὶδ,*** / καὶ τὸ ὄνομα τῆς παρθένου Μαριάμ.****",
+        "summary": "다윗의 집안가운데서 ‘그 이름이 요셉’인 남자와 정혼한 어떤 처녀에게로 보냄을 받았다. 그런데 그 처녀의 이름은 마리아였다.",
+        "note": "*명.목.여단 (παρθένος젊은 여성-결혼하지 않은), 교리‧신학적 의미-동정녀, 처녀 **분.현완.수.목.여단 (μνηστεύω약혼하다) ***명.소.남단 ἐξ οἴκου Δαυὶδ다윗의 집안 가운데서 ****고유불변화명사사람 (Μαριάμ마리암-마리아), 히브리어 מִרְיָם(Miryām)에서 유래",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "다윗의 가문에 속한 요셉이라는 남자와 약혼한 처녀에게 가게 하셨다. 그 처녀의 이름은 마리아였다."
+          },
+          {
+            "label": "새한글",
+            "text": "어떤 처녀한테로 보내셨는데, 그는 이름이 요셉인 남자와 약혼한 여자였다. 요셉은 다윗 집안의 사람이었다. 처녀의 이름은 마리아였다."
+          },
+          {
+            "label": "NIV",
+            "text": "to a virgin pledged to be married to a man named Joseph, a descendant of David. The virgin’s name was Mary."
+          },
+          {
+            "label": "KJV",
+            "text": "To a virgin espoused to a man whose name was Joseph, of the house of David; and the virgin's name was Mary."
+          }
+        ]
+      },
+      {
+        "num": "1:28",
+        "greek": "καὶ εἰσελθὼν* πρὸς αὐτὴν εἶπεν· / Χαῖρε,** / κεχαριτωμένη,*** / ὁ κύριος μετὰ****σοῦ.",
+        "summary": "가브리엘 천사가 마리아에게 들어가서 말하였다. “기뻐하라, 은혜를 입은 이여. 주님께서 그대와 함께 계신다.”",
+        "note": "*분.2과.능.3단 (εἰσέρχομαι 들어가다), εἰσ~안으로+ἔρχομαι가다 **명.현.능.2단 (χαίρω 기뻐하다) ***분.현완.수.호.여단 (χαριτόω 은혜를 베풀다), χάρις은혜, 은총 ****전치사 μετὰ+속격~와 함께",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "천사가 안으로 들어가서, 마리아에게 말하였다. “기뻐하여라, 은혜를 입은 자야, 주님께서 그대와 함께 하신다.”"
+          },
+          {
+            "label": "새한글",
+            "text": "천사가 집 안으로 들어가서 마리아한테 말했다. “안녕하세요, 특별히 사랑받는 마리아! 주님이 그대와 함께하십니다.”"
+          },
+          {
+            "label": "NIV",
+            "text": "The angel went to her and said, “Greetings, you who are highly favored! The Lord is with you.”"
+          },
+          {
+            "label": "KJV",
+            "text": "And the angel came in unto her, and said, Hail, thou that art highly favoured, the Lord is with thee: blessed art thou among women."
+          }
+        ]
+      },
+      {
+        "num": "1:29",
+        "greek": "ἡ δὲ ἐπὶ* τῷ λόγῳ διεταράχθη** / καὶ διελογίζετο*** / ποταπὸς****εἴη* ὁ ἀσπασμὸς** οὗτος.",
+        "summary": "그러나 마리아는 그 말 때문에 크게 놀라고 당황스러웠다. 마리아는 ‘이 인사가 어떤 인사일까’ 이리저리 헤아리며 생각에 잠겼다.",
+        "note": "*전치사 (ἐπί~위에, 곁에), ἐπί+여격~대하여, 때문에 **직.과.수.3단 (διαταράσσω놀라다, 당황하다), διά완전히+ταράσσω뒤흔들다 ***직.미완료.중수(디포).3단 (διαλογίζομαι이리저리 따지다), διά이리저리+λογίζομαι헤아리다, 생각하다 ****의문형용사.주.남단 (ποταπός어디서, 어떤) *희구법.현.능.3단 (εἰμί이다, 있다) **명.주.남단 (ἀσπασμὸς인사, 안부)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "마리아는 그 말을 듣고 몹시 놀라, 도대체 그 인사말이 무슨 뜻일까 하고 궁금히 여겼다."
+          },
+          {
+            "label": "새한글",
+            "text": "마리아는 이 말에 몹시 어리둥절하여, 이런 인사말이 무슨 뜻인지 두루 생각해 보고 있었다."
+          },
+          {
+            "label": "NIV",
+            "text": "Mary was greatly troubled at his words and wondered what kind of greeting this might be."
+          },
+          {
+            "label": "KJV",
+            "text": "And when she saw him, she was troubled at his saying, and cast in her mind what manner of salutation this should be."
+          }
+        ]
+      },
+      {
+        "num": "1:30",
+        "greek": "καὶ εἶπεν ὁ ἄγγελος αὐτῇ· / Μὴ φοβοῦ,* / Μαριάμ, / εὗρες** γὰρ*** χάριν παρὰ****τῷ θεῷ·",
+        "summary": "그러자 가브리엘 천사가 마리아에게 말했다. “두려워하지 마라, 마리아여. 왜냐하면 그대가 하나님 곁에서 은혜를 입었기 때문이다.”",
+        "note": "*명.현.중수(디포).2단 (φοβέομαι두려워하다, 무서워하다) **직.2과.능.2단 (εὑρίσκω찾다, 발견하다, 얻다) ***종속접속사 (γὰρ왜냐하면, 때문에) ****전치사 παρὰ+여격~함께, 곁에",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "천사가 마리아에게 말하였다. “두려워하지 말아라. 마리아야, 그대는 하나님의 은혜를 입었다."
+          },
+          {
+            "label": "새한글",
+            "text": "그러자 천사가 말했다. “두려워하지 마세요, 마리아! 하나님이 그대에게 특별한 사랑을 베푸셨어요."
+          },
+          {
+            "label": "NIV",
+            "text": "But the angel said to her, “Do not be afraid, Mary; you have found favor with God."
+          },
+          {
+            "label": "KJV",
+            "text": "And the angel said unto her, Fear not, Mary: for thou hast found favour with God."
+          }
+        ]
+      },
+      {
+        "num": "1:31",
+        "greek": "καὶ ἰδοὺ συλλήμψῃ* / ἐν γαστρὶ** / καὶ τέξῃ*** υἱόν, / καὶ καλέσεις****τὸ ὄνομα αὐτοῦ Ἰησοῦν.",
+        "summary": "“보라, 그대가 태안에 아이를 가져서 아들을 낳을 것이다. 그대는 그의 이름을 예수라고 부를 것이다.”",
+        "note": "*직.미래.중(디포).2단 (συλλαμβάνω아이를 갖다), σύν함께+λαμβάνω취하다, 잡다 **명.여.여성단수 (γαστήρ태, 자궁) ***직.미래.중(디).2단 (τίκτω낳다, 출산하다) ****직.미래.능.2단 (καλέω부르다)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "보아라, 그대가 잉태하여 아들을 낳을 터이니, 그의 이름을 예수라고 하여라."
+          },
+          {
+            "label": "새한글",
+            "text": "자, 그대는 아이를 가져 아들을 낳을 겁니다. 이름을 예수라고 하세요."
+          },
+          {
+            "label": "NIV",
+            "text": "You will conceive and give birth to a son, and you are to call him Jesus."
+          },
+          {
+            "label": "KJV",
+            "text": "And, behold, thou shalt conceive in thy womb, and bring forth a son, and shalt call his name Jesus."
+          }
+        ]
+      },
+      {
+        "num": "1:32",
+        "greek": "οὗτος ἔσται* μέγας** / καὶ υἱὸς Ὑψίστου*** κληθήσεται, / καὶ δώσει**** αὐτῷ κύριος ὁ θεὸς τὸν θρόνον* Δαυὶδ τοῦ πατρὸς αὐτοῦ,",
+        "summary": "“그는 큰 사람이 되어서 더없이 높은 분의 아들이라고 불려 질 것이다. 주 하나님이 ‘그의 조상 다윗의 왕좌’를 그에게 주실 것이다.”",
+        "note": "*직.미래.중(디포).3단 (εἰμί이다, 있다) **형.주.남단 (μέγας큰, 위대한) ***형(최고급).소.남단 (ὕψιστος가장 높은, 더없이 높은) ****직.미래.능.3단 (δίδωμι주다) *명.목.남단 (θρόνος왕좌, 보좌)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그는 위대하게 되고, 더없이 높으신 분의 아들이라고 불릴 것이다. 주 하나님께서 그에게 그의 조상 다윗의 왕위를 주실 것이다."
+          },
+          {
+            "label": "새한글",
+            "text": "이 예수는 크게 될 것이고, 더없이 높으신 분의 아들이라 불릴 겁니다. 주 하나님이 그의 조상 다윗의 임금자리를 그에게 주실 겁니다."
+          },
+          {
+            "label": "NIV",
+            "text": "He will be great and will be called the Son of the Most High. The Lord God will give him the throne of his father David,"
+          },
+          {
+            "label": "KJV",
+            "text": "He shall be great, and shall be called the Son of the Highest: and the Lord God shall give unto him the throne of his father David:"
+          }
+        ]
+      },
+      {
+        "num": "1:33",
+        "greek": "καὶ βασιλεύσει* ἐπὶ τὸν οἶκον Ἰακὼβ** / εἰς τοὺς αἰῶνας,*** / καὶ τῆς βασιλείας αὐτοῦ οὐκ ἔσται τέλος.****",
+        "summary": "“그는 야곱의 집 위에서 영원토록 다스릴 것이다. 그의 왕국은 끝이 없을 것이다.”",
+        "note": "*직.미래.능.3단 (βασιλεύω왕으로 다스리다, 왕이 되다) **고유불변화사명사 (Ἰακώβ야곱) ***명.목.남복 (αἰών시대, 세대, 영원) ****명.주.중단 (τέλος끝)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그는 영원히 야곱의 집을 다스리고, 그의 나라는 무궁할 것이다.”"
+          },
+          {
+            "label": "새한글",
+            "text": "그래서 예수는 야곱의 집을 영원히 임금으로 다스릴 것이고, 그의 왕권은 끝이 없을 겁니다.”"
+          },
+          {
+            "label": "NIV",
+            "text": "and he will reign over Jacob’s descendants forever; his kingdom will never end.”"
+          },
+          {
+            "label": "KJV",
+            "text": "And he shall reign over the house of Jacob for ever; and of his kingdom there shall be no end."
+          }
+        ]
+      },
+      {
+        "num": "1:34",
+        "greek": "εἶπεν δὲ Μαριὰμ πρὸς τὸν ἄγγελον· / Πῶς* ἔσται τοῦτο, / ἐπεὶ** ἄνδρα οὐ γινώσκω;***",
+        "summary": "그러나 마리아가 가브리엘 천사에게 말했다. “나는 남자를 알지 못하는데, 어떻게 이런 일이 일어나겠습니까?”",
+        "note": "*의문부사 (πῶς어떻게, 어떤 방법으로) **접속불변화사 (ἐπεὶ~이므로, 왜냐하면) ***직.현.능.1단 (γινώσκω알다)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "마리아가 천사에게 말하였다. “나는 남자를 알지 못하는데, 어떻게 이런 일이 있겠습니까?”"
+          },
+          {
+            "label": "새한글",
+            "text": "마리아가 천사한테 물었다. “어떻게 이런 일이 일어나겠습니까? 제가 남자를 알지 못하는데요.”"
+          },
+          {
+            "label": "NIV",
+            "text": "“How will this be,” Mary asked the angel, “since I am a virgin?”"
+          },
+          {
+            "label": "KJV",
+            "text": "Then said Mary unto the angel, How shall this be, seeing I know not a man?"
+          }
+        ]
+      },
+      {
+        "num": "1:35",
+        "greek": "καὶ ἀποκριθεὶς ὁ ἄγγελος εἶπεν αὐτῇ· / Πνεῦμα ἅγιον ἐπελεύσεται* ἐπὶ σέ, / καὶ δύναμις Ὑψίστου ἐπισκιάσει** σοι· / διὸ καὶ***τὸ γεννώμενον****ἅγιον κληθήσεται,* υἱὸς θεοῦ·",
+        "summary": "가브리엘 천사가 대답하여 마리아에게 말했다. “거룩한 영이 그대 위에 내려올 것이다. 더없이 높으신 분의 능력이 그대를 덮을 것이다. 그러므로 태어나는 거룩한 이도 하나님의 아들로 불려 질 것이다.”",
+        "note": "*직.미래.중(디포).3단 (ἐπέρχομαι다가오다, 임하다), ἐπί위에(가까이)+ἔρχομαι오다 **직.미래.능.3단 (ἐπισκιάζω그림자로 덮다, 덮치다), ἐπί위에, 위로+σκιά그림자, 그늘 ***결과추론부사διὸ그러므로+강조불변사καὶ~도 ****분.현.수.주.중단 (γεννάω낳다) *직.미래.수.3단 (καλέω부르다)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "천사가 마리아에게 대답하였다. “성령이 그대에게 임하시고, 더없이 높으신 분의 능력이 그대를 감싸 줄 것이다. 그러므로 태어날 아기는 거룩한 분이요, 하나님의 아들이라고 불릴 것이다."
+          },
+          {
+            "label": "새한글",
+            "text": "천사가 대답했다. “성령님이 그대 위에 내려오시고, 더없이 높으신 분의 능력이 그대를 휘덮을 겁니다. 그래서 태어날 아이도 거룩합니다. 하나님의 아들이라 불릴 겁니다."
+          },
+          {
+            "label": "NIV",
+            "text": "The angel answered, “The Holy Spirit will come on you, and the power of the Most High will overshadow you. So the holy one to be born will be called the Son of God."
+          },
+          {
+            "label": "KJV",
+            "text": "And the angel answered and said unto her, The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee: therefore also that holy thing which shall be born of thee shall be called the Son of God."
+          }
+        ]
+      },
+      {
+        "num": "1:36",
+        "greek": "καὶ ἰδοὺ Ἐλισάβετ ἡ συγγενίς* σου / καὶ αὐτὴ συνείληφεν** υἱὸν / ἐν γήρει*** αὐτῆς, / καὶ οὗτος****μὴν ἕκτος ἐστὶν / αὐτῇ τῇ καλουμένῃ στείρᾳ·*",
+        "summary": "“보라, 그대의 친족 엘리사벳은 ‘그녀의 노년’에 아들을 가졌다. 이일이 여섯 달 째이다. 엘리사벳은 아이를 갖지 못한다고 불리는 여자다.”",
+        "note": "*명.주.여단 (συγγενίς친족 여성) **직.현완.능.3단 (συλλαμβάνω아이를 갖다) ***명.여.중단 (γῆρας노년, 늙음) ****지시대명사.주.남단 (οὗτος이것, 저것) *형.여격.여성단수 (στεῖρος아이를 갖지 못하는)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "보아라, 그대의 친척 엘리사벳도 늙어서 임신하였다. 임신하지 못하는 여자라 불리던 그가 임신한 지 벌써 여섯 달이 되었다."
+          },
+          {
+            "label": "새한글",
+            "text": "보세요, 그대의 친척 엘리자베스는 늙은 나이에도 아들을 가졌어요. 아이를 갖지 못한다고 하던 여자가 아이를 가진 지 6개월째입니다."
+          },
+          {
+            "label": "NIV",
+            "text": "Even Elizabeth your relative is going to have a child in her old age, and she who was said to be unable to conceive is in her sixth month."
+          },
+          {
+            "label": "KJV",
+            "text": "And, behold, thy cousin Elisabeth, she hath also conceived a son in her old age: and this is the sixth month with her, who was called barren."
+          }
+        ]
+      },
+      {
+        "num": "1:37",
+        "greek": "ὅτι οὐκ ἀδυνατήσει* / παρὰ τοῦ θεοῦ πᾶν ῥῆμα.**",
+        "summary": "“왜냐하면 하나님으로부터 모든 말씀은 못 이루실 말씀이 없기 때문이다.”",
+        "note": "*직.미래.능.3단 (ἀδυνατέω불가능하다, 능력이 없다) **명.주.중단 (ῥῆμα말씀)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "하나님께는 불가능한 일이 없다.”"
+          },
+          {
+            "label": "새한글",
+            "text": "말씀하시고서 못 하실 일이 하나님께는 하나도 없기 때문입니다.”"
+          },
+          {
+            "label": "NIV",
+            "text": "For no word from God will ever fail.”"
+          },
+          {
+            "label": "KJV",
+            "text": "For with God nothing shall be impossible."
+          }
+        ]
+      },
+      {
+        "num": "1:38",
+        "greek": "εἶπεν δὲ Μαριάμ· / Ἰδοὺ ἡ δούλη* κυρίου· / γένοιτό** μοι κατὰ*** τὸ ῥῆμά σου. / καὶ ἀπῆλθεν ἀπ’****αὐτῆς ὁ ἄγγελος.",
+        "summary": "마리아가 말했다. “보세요, 저는 주님의 여종입니다. 당신의 말씀대로 저에게 이루어지기를 바랍니다.” 그러자 가브리엘 천사가 마리아로부터 떠나갔다.",
+        "note": "*명.주.여단 δούλη κυρίου주님의 여종 **희구법.2과.중(디포) (γίνομαι되다, 일어나다) ***전치사 κατὰ+대격~따라서 ****전치사 ἀπό+속격~로부터",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "마리아가 말하였다. “보십시오, 나는 주님의 여종입니다. 당신의 말씀대로 나에게 이루어지기를 바랍니다.” 천사는 마리아에게서 떠나갔다."
+          },
+          {
+            "label": "새한글",
+            "text": "마리아가 말했다. “예, 저는 주님의 종입니다. 당신의 말씀대로 저에게 이루어지기 바랍니다.” 그러자 천사가 마리아한테서 떠나갔다."
+          },
+          {
+            "label": "NIV",
+            "text": "“I am the Lord’s servant,” Mary answered. “May your word to me be fulfilled.” Then the angel left her."
+          },
+          {
+            "label": "KJV",
+            "text": "And Mary said, Behold the handmaid of the Lord; be it unto me according to thy word. And the angel departed from her."
+          }
+        ]
+      }
+    ]
   }
 ]
