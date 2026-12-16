@@ -54,7 +54,7 @@ var ORD=['첫번째주','두번째주','세번째주','네번째주','다섯번�
 (function(){
   var lg='';['advent','christmas','epiphany','lent','holy','easter','pentecost','ordinary','king'].forEach(function(k){lg+='<a class="chip" href="#" role="button" data-s="'+k+'" title="'+SEAS[k]+' 기간으로 이동">'+SEAS[k]+'</a>'});
   $('legend').innerHTML=lg;
-  fetch('data/toc.json').then(function(r){return r.json()}).then(function(DATA){
+  fetch('data/toc.json?t='+Date.now()).then(function(r){return r.json()}).then(function(DATA){
     var sundays={};DATA.forEach(function(e){sundays[e.date]=1});
     $('statN').textContent=Object.keys(sundays).length; /* 3/21 has two readings on one Sunday */
     var groups={},order=[];

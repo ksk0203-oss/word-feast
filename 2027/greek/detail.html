@@ -47,8 +47,8 @@ var TRANS_ORDER=['새번역','새한글','NIV','KJV','ASV'];
 (function(){
   var id=new URLSearchParams(location.search).get('id');
   Promise.all([
-    fetch('../data/greek.json').then(function(r){return r.json()}),
-    fetch('../data/toc.json').then(function(r){return r.json()}).catch(function(){return []})
+    fetch('../data/greek.json?t='+Date.now()).then(function(r){return r.json()}),
+    fetch('../data/toc.json?t='+Date.now()).then(function(r){return r.json()}).catch(function(){return []})
   ]).then(function(res){
     var all=res[0],toc=res[1]||[];
     var g=all.find(function(x){return x.id===id});

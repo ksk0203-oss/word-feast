@@ -46,7 +46,7 @@
 (function(){
   var id=new URLSearchParams(location.search).get('id');
   try{sessionStorage.setItem('wf27-last',id)}catch(e){}
-  fetch('../data/sermons.json').then(function(r){return r.json()}).then(function(all){
+  fetch('../data/sermons.json?t='+Date.now()).then(function(r){return r.json()}).then(function(all){
     var i=all.findIndex(function(e){return e.id===id});
     if(i<0){$('dContent').innerHTML='<div class="d-hero"><div class="d-hero-in"><div class="nav-row"><a class="back" href="../index.html">← 목차</a></div><p class="d-cap">해당 주일을 찾을 수 없습니다.</p></div></div>';return}
     var e=all[i],prev=all[i-1],next=all[i+1],d=pd(e.date);
