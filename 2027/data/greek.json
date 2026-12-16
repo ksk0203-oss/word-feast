@@ -1178,5 +1178,468 @@
         ]
       }
     ]
+  },
+  {
+    "id": "greek-1227",
+    "week": "성탄절 후 첫 번째 주일",
+    "scripture": "누가복음 2:22-40",
+    "verses": [
+      {
+        "num": "2:22",
+        "greek": "Καὶ ὅτε ἐπλήσθησαν* αἱ ἡμέραι / τοῦ καθαρισμοῦ** αὐτῶν / κατὰ τὸν νόμον*** Μωϋσέως, / ἀνήγαγον**** αὐτὸν εἰς Ἱεροσόλυμα / παραστῆσαι* τῷ κυρίῳ,",
+        "summary": "그리고 모세의 율법에 따라 그들(유대인들)의 정결의 날들이 채워졌을 때, 그들은 ‘주님께 바치려고’ 예수를 데리고 예루살렘으로 올라갔다.",
+        "note": "*직.과.수.3복 (πίμπλημι채우다, 충만하게 하다) **명.소.남단 (καθαρισμός정결함, 정결의식) ***명.목.남단 (νόμος율법), 모세의 율법 ****직.과.능.3복 (ἀνάγω올라가다, 위로 올리다), ἀνά위로+ἀγω이끌다, 데려가다 *부정사.과.능 (παρίστημι바치다, 곁에 세우다), παρά곁에+ἵστημι세우다",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "모세의 법대로 그들이 정결하게 되는 날이 차서, 그들은 아기를 주님께 드리려고 예루살렘으로 데리고 올라갔다."
+          },
+          {
+            "label": "새한글",
+            "text": "모세의 율법에 따라 그들을 깨끗하게 하는 예식의 날이 다 되었을 때, 그들은 주님께 바치려고 아기를 데리고 예루살렘으로 올라갔다."
+          },
+          {
+            "label": "NIV",
+            "text": "When the time came for the purification rites required by the Law of Moses, Joseph and Mary took him to Jerusalem to present him to the Lord"
+          },
+          {
+            "label": "KJV",
+            "text": "And when the days of her purification according to the law of Moses were accomplished, they brought him to Jerusalem, to present him to the Lord;"
+          }
+        ]
+      },
+      {
+        "num": "2:23",
+        "greek": "καθὼς γέγραπται* ἐν νόμῳ κυρίου / ὅτι** / Πᾶν ἄρσεν*** / διανοῖγον****μήτραν / ἅγιον* τῷ κυρίῳ κληθήσεται,**",
+        "summary": "주님의 율법에 기록된 것처럼, ‘태를 여는 모든 사내아기는 주님의 거룩한 자라고 불려 질 것이다’라고 하였기 때문이다.",
+        "note": "*직.현완.수.3단 (γράφω기록하다, 쓰다), 첫배 율법(출애굽기 13:1-2, 22:29-30, 34:19-20 등 참조) **등위접속사 (ὅτι왜냐하면, 때문에) ***형(대명사적).주.중단 (ἄρσην수컷의) ****분.현.능.주.중단 (διανοίγω열다), διά완전히+ἀνοίγω열다 *형.주.중단 (ἅγιος거룩한) **직.미래.수.3단 (καλέω부르다)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그것은 주님의 율법에 기록된 바 “어머니의 태를 처음 여는 사내아이마다, 주님의 거룩한 사람으로 불릴 것이다” 한 대로 한 것이요,"
+          },
+          {
+            "label": "새한글",
+            "text": "주님의 율법에 “엄마 몸에서 처음 태어난 남자아이는 모두 주님께 거룩한 것이라 할 것이다.” 하고 적혀 있는 대로 한 것이었다."
+          },
+          {
+            "label": "NIV",
+            "text": "(as it is written in the Law of the Lord, “Every firstborn male is to be consecrated to the Lord”),"
+          },
+          {
+            "label": "KJV",
+            "text": "(As it is written in the law of the Lord, Every male that openeth the womb shall be called holy to the Lord;)"
+          }
+        ]
+      },
+      {
+        "num": "2:24",
+        "greek": "καὶ τοῦ δοῦναι* θυσίαν** / κατὰ τὸ εἰρημένον*** ἐν τῷ νόμῳ κυρίου, / ζεῦγος τρυγόνων****ἢ δύο νοσσοὺς* περιστερῶν.**",
+        "summary": "또 주님의 율법에 말씀되어진 대로, 산비둘기 한 쌍이나 어린 집비둘기 두 마리를 희생 제물로 드리기 위해서였다.",
+        "note": "*부정사.과.능 (δίδωμι주다) **명.목.여단 (θυσία희생제물, 희생제사) ***분.현완.수.목.중단 (ἐρέω말하다) ****명.소.여복 (τρυγών산비둘기), 산비둘기들의 한 쌍 *명.목.남복 (νοσσός어린 새끼) **명.소.여복 (περιστερά비둘기, 집비둘기)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "또 주님의 율법에 이르신 바 “산비둘기 한 쌍이나, 어린 집비둘기 두 마리를 드려야 한다” 한 대로, 희생제물을 드리기 위한 것이었다."
+          },
+          {
+            "label": "새한글",
+            "text": "또 주님의 율법에서 말씀하신 대로 ‘멧비둘기 한 쌍이나 집비둘기 새끼 두 마리’를 희생제물로 드리려는 것이었다."
+          },
+          {
+            "label": "NIV",
+            "text": "and to offer a sacrifice in keeping with what is said in the Law of the Lord: “a pair of doves or two young pigeons.”"
+          },
+          {
+            "label": "KJV",
+            "text": "And to offer a sacrifice according to that which is said in the law of the Lord, A pair of turtledoves, or two young pigeons."
+          }
+        ]
+      },
+      {
+        "num": "2:25",
+        "greek": "Καὶ ἰδοὺ ἄνθρωπος ἦν* ἐν Ἰερουσαλὴμ / ᾧ ὄνομα Συμεών,** / καὶ ὁ ἄνθρωπος οὗτος δίκαιος*** / καὶ εὐλαβής,**** / προσδεχόμενος* παράκλησιν** τοῦ Ἰσραήλ, / καὶ πνεῦμα ἅγιον ἦν ἐπ’ αὐτόν·",
+        "summary": "그런데 보라, 예루살렘에 ‘그 이름이 시므온’인 사람이 있었다. 이 사람은 의롭고 경건한 사람이었다. 이 사람은 이스라엘의 위로를 기대하며 기다리는 사람이었다. 성령이 그 사람 위에 계셨다.",
+        "note": "*직.미완료.능.3단 (εἰμί이다, 있다) **명.주.남단 Συμεών-שָׁמַע(shāma‘)듣다 ***형.주.남단 (δίκαιος의로운) ****형.주.남단 (εὐλαβής경건한) *분.현.중.주.남단 (προσδέχομαι맞이하다), πρός~을 향하여+δέχομαι영접하다, 기대하며 기다리다 **명.목.여단 (παράκλησις위로), παρά곁으로+καλέω부르다, παράκλητος위로자, 보혜사",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그런데 마침 예루살렘에 시므온이라는 사람이 있었는데, 그 사람은 의롭고 경건한 사람이므로, 이스라엘이 받을 위로를 기다리고 있었고, 또 성령이 그에게 임하여 계셨다."
+          },
+          {
+            "label": "새한글",
+            "text": "그런데 보라, 예루살렘에 어떤 사람이 있었다. 이름은 시므온이었다. 이 사람은 의롭고, 독실했으며, 이스라엘의 위로를 바라면서 기다리고 있었다. 성령님이 그의 위에 계셨다."
+          },
+          {
+            "label": "NIV",
+            "text": "Now there was a man in Jerusalem called Simeon, who was righteous and devout. He was waiting for the consolation of Israel, and the Holy Spirit was on him."
+          },
+          {
+            "label": "KJV",
+            "text": "And, behold, there was a man in Jerusalem, whose name was Simeon; and the same man was just and devout, waiting for the consolation of Israel: and the Holy Ghost was upon him."
+          }
+        ]
+      },
+      {
+        "num": "2:26",
+        "greek": "καὶ ἦν κεχρηματισμένον* / αὐτῷ ὑπὸ** τοῦ πνεύματος τοῦ ἁγίου / μὴ ἰδεῖν*** θάνατον / πρὶν ἢ ἂν ἴδῃ****τὸν χριστὸν κυρίου.*",
+        "summary": "그는 거룩한 영으로부터 ‘그가 주님의 그리스도를 보고 알기 전에는 죽음을 맞지 않으리라’고 그에게 오는 계시를 받고 있었다.",
+        "note": "*분.현완.수.주.중단 (χρηματίζω계시를 받다) **전치사 ὑπὸ+속격~말미암아, ~로부터 ***부정사.2과.능 (ὁράω보다) ****가.2과.능.3단 (εἴδω보다+알다) *χριστὸν κυρίου주님의 그리스도, 주께서 기름 부으신 분",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그는 주님께서 세우신 그리스도를 보기 전에는 죽지 아니할 것이라는 성령의 지시를 받은 사람이었다."
+          },
+          {
+            "label": "새한글",
+            "text": "주님의 그리스도를 보기 전에는 죽음을 보지 않으리라고 성령님이 그에게 미리 알려 주신 적이 있었다."
+          },
+          {
+            "label": "NIV",
+            "text": "It had been revealed to him by the Holy Spirit that he would not die before he had seen the Lord’s Messiah."
+          },
+          {
+            "label": "KJV",
+            "text": "And it was revealed unto him by the Holy Ghost, that he should not see death, before he had seen the Lord's Christ."
+          }
+        ]
+      },
+      {
+        "num": "2:27",
+        "greek": "καὶ ἦλθεν ἐν τῷ πνεύματι εἰς τὸ ἱερόν·* / καὶ ἐν τῷ εἰσαγαγεῖν** τοὺς γονεῖς τὸ παιδίον Ἰησοῦν / τοῦ ποιῆσαι αὐτοὺς / κατὰ τὸ εἰθισμένον***τοῦ νόμου περὶ αὐτοῦ",
+        "summary": "시므온이 영에 이끌려 성전으로 들어왔다. 부모가 ‘아기예수에 관하여 율법의 관례를 따라 그 일들을 하려고’ 아기 예수를 성전 안으로 데리고 들어왔을 때였다.",
+        "note": "*형.대.목.중단 (ἱερόν성전) **부정사.2과.능 (εἰσάγω데리고 들어가다), 대격+부정사 ***분.현완.수.목.중단 (ἐθίζω습관들이다, 익숙하게 하다)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그가 성령의 인도로 성전에 들어갔을 때에, 마침 아기의 부모가 율법이 정한 대로 행하고자 하여, 아기 예수를 데리고 들어왔다."
+          },
+          {
+            "label": "새한글",
+            "text": "그는 성령님께 이끌려 성전으로 들어갔다. 마침 그 부모가 아이를 위해 율법에 전해 오는 대로 하려고 아기 예수님을 데려가고 있었다."
+          },
+          {
+            "label": "NIV",
+            "text": "Moved by the Spirit, he went into the temple courts. When the parents brought in the child Jesus to do for him what the custom of the Law required,"
+          },
+          {
+            "label": "KJV",
+            "text": "And he came by the Spirit into the temple: and when the parents brought in the child Jesus, to do for him after the custom of the law,"
+          }
+        ]
+      },
+      {
+        "num": "2:28",
+        "greek": "καὶ αὐτὸς ἐδέξατο* αὐτὸ / εἰς τὰς ἀγκάλας** / καὶ εὐλόγησεν*** τὸν θεὸν καὶ εἶπεν·",
+        "summary": "그러자 시므온이 아기예수를 두 팔로 받아 안았다. 그런 후에 그는 하나님을 찬양하며 말했다.",
+        "note": "*직.과.중(디포).3단 (δέχομαι영접하다, 받다) **명.목.여복 (ἀγκάλη팔, 품) ***직.과.능.3단 (εὐλογέω찬양하다), εὖ좋게+λέγω말하다",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "시므온이 아기를 자기 팔로 받아서 안고, 하나님을 찬양하여 말하였다."
+          },
+          {
+            "label": "새한글",
+            "text": "시므온은 아기를 두 팔에 받아 안고서 하나님을 찬양하며 말했다."
+          },
+          {
+            "label": "NIV",
+            "text": "Simeon took him in his arms and praised God, saying:"
+          },
+          {
+            "label": "KJV",
+            "text": "Then took he him up in his arms, and blessed God, and said,"
+          }
+        ]
+      },
+      {
+        "num": "2:29",
+        "greek": "Νῦν* ἀπολύεις** τὸν δοῦλόν σου, / δέσποτα,*** / κατὰ τὸ ῥῆμά σου ἐν εἰρήνῃ·****",
+        "summary": "“주권자이신 주님. 이제 당신께서 ‘당신의 말씀대로 평화롭게’ 당신의 종을 놓아 주십니다.”",
+        "note": "*부사 (Νῦν지금, 이제) **직.현.능.2단 (ἀπολύω풀어주다) ***명.호.남단 (δεσπότης주인, 주권자) ****명.여격.여단 (εἰρήνη평화)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "“주님, 이제 주님께서는 주님의 말씀을 따라, 이 종을 세상에서 평안히 떠나가게 해주십니다."
+          },
+          {
+            "label": "새한글",
+            "text": "“이제 주님의 종을 평안히 놓아주시는군요, 주인이신 주님, 주님이 말씀하신 대로."
+          },
+          {
+            "label": "NIV",
+            "text": "“Sovereign Lord, as you have promised, you may now dismiss your servant in peace."
+          },
+          {
+            "label": "KJV",
+            "text": "Lord, now lettest thou thy servant depart in peace, according to thy word:"
+          }
+        ]
+      },
+      {
+        "num": "2:30",
+        "greek": "ὅτι εἶδον* οἱ ὀφθαλμοί μου / τὸ σωτήριόν** σου",
+        "summary": "왜냐하면 제 두 눈이 ‘당신의 구원’을 보았기 때문입니다.",
+        "note": "*직.2과.능.3복 (εἴδω보다+깨닫다) **형(대명사적).목.중단 (σωτήριος구원의) ***2:30-32 시므온의 구원의 찬가(노래)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "내 눈이 주님의 구원을 보았습니다."
+          },
+          {
+            "label": "새한글",
+            "text": "저의 두 눈이 주님의 구원을 보았으니까요."
+          },
+          {
+            "label": "NIV",
+            "text": "For my eyes have seen your salvation,"
+          },
+          {
+            "label": "KJV",
+            "text": "For mine eyes have seen thy salvation,"
+          }
+        ]
+      },
+      {
+        "num": "2:31",
+        "greek": "ὃ ἡτοίμασας* / κατὰ πρόσωπον** πάντων τῶν λαῶν,***",
+        "summary": "이 구원은 ‘당신께서 모든 풀뿌리 사람들 앞에 마련하신 것’입니다.",
+        "note": "*직.과.능.2단 (ἑτοιμάζω준비하다, 마련하다) **명.목.중단 (πρόσωπον앞, 얼굴), κατὰ+πρόσωπον앞에 ***명.소.남복 (λαός백성), עַם, 풀뿌리 사람들",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "주님께서 이것을 모든 백성 앞에 마련하셨으니,"
+          },
+          {
+            "label": "새한글",
+            "text": "모든 백성이 보도록 마련해 두신 그 구원을."
+          },
+          {
+            "label": "NIV",
+            "text": "which you have prepared in the sight of all nations:"
+          },
+          {
+            "label": "KJV",
+            "text": "Which thou hast prepared before the face of all people;"
+          }
+        ]
+      },
+      {
+        "num": "2:32",
+        "greek": "φῶς* εἰς ἀποκάλυψιν** ἐθνῶν*** / καὶ δόξαν****λαοῦ σου Ἰσραήλ.*",
+        "summary": "“이방민족들 가운데서 계시를 위한 빛입니다. 또 당신의 풀뿌리 사람들 곧 이스라엘 가운데서 영광입니다.”",
+        "note": "*명.주/목.중성단수 (φῶς빛) **명.목.여단 (ἀποκάλυψις계시, 묵시), ἀπό~로부터+καλύπτω덮다, 가리다(계시-가린 것을 벗기다), εἰς+대격~안으로, 위하여 ***명.소.중복 (ἔθνος이방민족) ****명.목.여단 (δόξα영광) *불변화고유명사.소.남단 Ἰσραήλ",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "이는 이방 사람들에게는 계시하시는 빛이요, 주님의 백성 이스라엘에게는 영광입니다.”"
+          },
+          {
+            "label": "새한글",
+            "text": "다른 민족들에게는 계시를 주는 빛이요, 주님의 백성 이스라엘에게는 영광인 그 구원을.”"
+          },
+          {
+            "label": "NIV",
+            "text": "a light for revelation to the Gentiles, and the glory of your people Israel.”"
+          },
+          {
+            "label": "KJV",
+            "text": "A light to lighten the Gentiles, and the glory of thy people Israel."
+          }
+        ]
+      },
+      {
+        "num": "2:33",
+        "greek": "καὶ ἦν ὁ πατὴρ αὐτοῦ καὶ ἡ μήτηρ θαυμάζοντες* / ἐπὶ τοῖς λαλουμένοις** περὶ αὐτοῦ.",
+        "summary": "아기예수의 부모는 ‘아기예수에 관하여 말해지는 것들’ 때문에 매우 놀라워하고 있었다.",
+        "note": "*분.현.능.주.남복 (θαυμάζω놀라다) **분.현.수.여.중복 (λαλέω말하다, 이야기하다)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "아기의 아버지와 어머니는, 시므온이 아기에 대하여 하는 이 말을 듣고서, 이상하게 여겼다."
+          },
+          {
+            "label": "새한글",
+            "text": "아기 아빠와 엄마는 아기에 대해 말해진 것들을 두고 놀라워하고 있었다."
+          },
+          {
+            "label": "NIV",
+            "text": "The child’s father and mother marveled at what was said about him."
+          },
+          {
+            "label": "KJV",
+            "text": "And Joseph and his mother marvelled at those things which were spoken of him."
+          }
+        ]
+      },
+      {
+        "num": "2:34",
+        "greek": "καὶ εὐλόγησεν* αὐτοὺς Συμεὼν / καὶ εἶπεν πρὸς Μαριὰμ τὴν μητέρα αὐτοῦ· / Ἰδοὺ οὗτος κεῖται εἰς πτῶσιν** καὶ ἀνάστασιν*** / πολλῶν ἐν τῷ Ἰσραὴλ / καὶ εἰς σημεῖον****ἀντιλεγόμενον,*",
+        "summary": "그러자 시므온은 부모들에게 축복하고 아기예수의 어머니 마리아에게 말했다. “보시오. 이 아이는 ‘이스라엘 가운데 많은 사람들’을 넘어지거나 일어서게 하기 위한 아이입니다. 또 거부당하는 표징을 위한 아이입니다.”",
+        "note": "*직.과.능.3단 (εὐλογέω축복하다, 찬양하다) **명.목.남단 (πτῶσις, 넘어짐, 아래로 떨어지는 것) ***명.목.남단 (ἀνάστασις일어섬, 아래서 위로 일어서는 것) ****명.목.중단 (σημεῖον표징, 표적) *분.현.수.목.중단 (ἀντιλέγω대항하다), ἀντί맞서서+λέγω말하다",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "시므온이 그들을 축복한 뒤에, 아기의 어머니 마리아에게 말하였다. “보십시오, 이 아기는 이스라엘 가운데 많은 사람을 넘어지게도 하고 일어서게도 하려고 세우심을 받았으며, 비방 받는 표징이 되게 하려고 세우심을 받았습니다."
+          },
+          {
+            "label": "새한글",
+            "text": "시므온이 그들에게 복을 빌어 주고 나서 아기 엄마 마리아한테 말했다. “자, 이 아기는 이스라엘 가운데 많은 사람이 넘어지거나 일어나게 할 아기입니다. 또 거부당하는 징표가 될 아이입니다."
+          },
+          {
+            "label": "NIV",
+            "text": "Then Simeon blessed them and said to Mary, his mother: “This child is destined to cause the falling and rising of many in Israel, and to be a sign that will be spoken against,"
+          },
+          {
+            "label": "KJV",
+            "text": "And Simeon blessed them, and said unto Mary his mother, Behold, this child is set for the fall and rising again of many in Israel; and for a sign which shall be spoken against;"
+          }
+        ]
+      },
+      {
+        "num": "2:35",
+        "greek": "καὶ σοῦ δὲ αὐτῆς τὴν ψυχὴν* διελεύσεται** ῥομφαία,*** / ὅπως****ἂν ἀποκαλυφθῶσιν* / ἐκ πολλῶν καρδιῶν** διαλογισμοί.***",
+        "summary": "“그러므로 칼이 그대 자신의 영혼까지 꿰뚫을 것이오. 그것은 ‘많은 사람들의 마음속으로부터 생각들이 드러나게 하기 위해서입니다.”",
+        "note": "*명.목.여단 (ψυχή영혼, 생명) **직.미래.중디.3단 (διέρχομαι통과하다, 꿰뚫다), διά가로질러+ἔρχομαι오다, 가다 ***명.주.여단 (ῥομφαία큰 칼, 검) ****접속사 (ὅπως~하기위하여, 하도록) *가.과.수.3복 (ἀποκαλύπτω드러내다, 덮개를 벗기다), ἀπό~로부터+καλύπτω덮다, 가리다 **명.소.여복 (καρδία마음) ***명.주.남복 (διαλογισμός생각, 의도), διά~을 통하여+λογίζομα계산하다, 판단하다",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "-그리고 칼이 당신의 마음을 찌를 것입니다.- 그리하여 많은 사람의 마음 속 생각들이 드러나게 될 것입니다.”"
+          },
+          {
+            "label": "새한글",
+            "text": "― 칼이 그대의 혼 또한 꿰뚫고 지나갈 것입니다. ― 많은 사람들의 마음속 생각이 드러나게 될 것입니다.”"
+          },
+          {
+            "label": "NIV",
+            "text": "so that the thoughts of many hearts will be revealed. And a sword will pierce your own soul too.”"
+          },
+          {
+            "label": "KJV",
+            "text": "(Yea, a sword shall pierce through thy own soul also,) that the thoughts of many hearts may be revealed."
+          }
+        ]
+      },
+      {
+        "num": "2:36",
+        "greek": "Καὶ ἦν Ἅννα προφῆτις,* / θυγάτηρ Φανουήλ, / ἐκ φυλῆς** Ἀσήρ / αὕτη προβεβηκυῖα*** ἐν ἡμέραις**** πολλαῖς, / ζήσασα* μετὰ ἀνδρὸς ἔτη ἑπτὰ** / ἀπὸ τῆς παρθενίας*** αὐτῆς,",
+        "summary": "또 한편 ‘한나’라는 여예언자가 있었다. 그녀는 아셀 지파 사람들 가운데 파누엘의 딸이었다. 그녀는 많을 날들 가운데 이미 늙었다. 그녀는 ‘그녀의 처녀시절 이후로부터’ 남편과 함께 일곱 해를 살았다.",
+        "note": "*명.주.여단 (προφῆτις예언자) **명.소.여단 (φυλή지파) ***분.현완.능.주.여단 (προβαίνω늙다, 나이가 들다), πρό앞서+βαίνω가다, 걷다 ****명.여격.여복 (ἡμέρα날) *분.과.능.주.여단 (ζάω살다) **기수사(불변화사) (ἔτη해+ἑπτά일곱) ***명.소.여단 (παρθενία처녀, 처녀시절)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "아셀 지파에 속하는 바누엘의 딸로 안나라는 여예언자가 있었는데, 나이가 많았다. 그는 처녀 시절을 끝내고 일곱 해를 남편과 함께 살고,"
+          },
+          {
+            "label": "새한글",
+            "text": "한나라는 예언자가 있었는데, 파누엘의 딸로, 아셀 지파 사람이었다. 나이가 많이 들었는데, 결혼하고 7년이 지나 남편이 죽었다."
+          },
+          {
+            "label": "NIV",
+            "text": "There was also a prophet, Anna, the daughter of Penuel, of the tribe of Asher. She was very old; she had lived with her husband seven years after her marriage,"
+          },
+          {
+            "label": "KJV",
+            "text": "And there was one Anna, a prophetess, the daughter of Phanuel, of the tribe of Aser: she was of a great age, and had lived with an husband seven years from her virginity;"
+          }
+        ]
+      },
+      {
+        "num": "2:37",
+        "greek": "καὶ αὐτὴ χήρα* ἕως ἐτῶν ὀγδοήκοντα τεσσάρων, / ἣ οὐκ ἀφίστατο** τοῦ ἱεροῦ / νηστείαις*** καὶ δεήσεσιν****λατρεύουσα* / νύκτα καὶ ἡμέραν.",
+        "summary": "그녀는 과부로 팔십 사세에까지 이르렀다. 그녀는 금식과 기도로 밤·낮 하나님을 섬기고 예배하며 성전을 떠나지 않고 있었다.",
+        "note": "*형.주.여단 (χήρα과부, 남편을 잃은 여성) **직.미완료.중.3단 (ἀφίστημι떠나다), ἀπό~로부터, 떨어져서+ἵστημι서다 ***명.여격.여복 (νηστεία금식) ****명.여격.여복 (δέησις간구, 간절한 기도), προσευχή기도 *분.현.능.주.여단 (λατρεύω예배하다, 섬기다), λατρεία 예배, 섬김",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "과부가 되어서, 여든네 살이 되도록 성전을 떠나지 않고, 밤낮으로 금식과 기도로 하나님을 섬겨왔다."
+          },
+          {
+            "label": "새한글",
+            "text": "남편을 여의고서 84세에 이르렀다. 그는 성전을 떠나지 않고 금식하며 매달려 기도했다. 밤이든 낮이든 예배가 있으면 참석하곤 했다."
+          },
+          {
+            "label": "NIV",
+            "text": "and then was a widow until she was eighty-four. She never left the temple but worshiped night and day, fasting and praying."
+          },
+          {
+            "label": "KJV",
+            "text": "And she was a widow of about fourscore and four years, which departed not from the temple, but served God with fastings and prayers night and day."
+          }
+        ]
+      },
+      {
+        "num": "2:38",
+        "greek": "καὶ αὐτῇ τῇ ὥρᾳ* / ἐπιστᾶσα** ἀνθωμολογεῖτο*** τῷ θεῷ / καὶ ἐλάλει περὶ αὐτοῦ πᾶσιν / τοῖς προσδεχομένοις****λύτρωσιν* Ἰερουσαλήμ.",
+        "summary": "그런데 바로 그 시간에, 한나예언자가 가까이 다가와서 하나님께 찬양 드리고 있었다. 그리고 예루살렘의 해방(속량)을 애타게 기다리는 모든 사람들에게 아기예수에 관하여 이야기 하였다.",
+        "note": "*명.여격.여단 (ὥρα특정한 시간, 시점) **분.2과.능.주.여단 (ἐφίστημι가까이 다가와서), ἐπί~곁에+ἵστημι서다, 세우다 ***직.미완료.능.3단 (ἀνθομολογέω찬양하다, 감사드리다), ἀντί~에 응답하여+ὁμολογέω고백하다 ****분.현.중.여격.남복 (προσδέχομαι고대하다), πρός~에 대하여+δέχομαι받아드리다 *명.목.여단 (λύτρωσις속량, 구속, 해방)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "바로 이 때에 그가 다가서서 하나님께 감사를 드리고, 예루살렘의 구원을 기다리는 모든 사람에게 이 아기에 대하여 말하였다."
+          },
+          {
+            "label": "새한글",
+            "text": "바로 그 시간에 한나가 다가와서 하나님께 감사의 찬양을 드리고 있었다. 그리고 예루살렘을 풀어 주시기를 바라면서 기다리고 있는 사람들 모두에게 이 아기에 대해 말하기 시작했다."
+          },
+          {
+            "label": "NIV",
+            "text": "Coming up to them at that very moment, she gave thanks to God and spoke about the child to all who were looking forward to the redemption of Jerusalem."
+          },
+          {
+            "label": "KJV",
+            "text": "And she coming in that instant gave thanks likewise unto the Lord, and spake of him to all them that looked for redemption in Jerusalem."
+          }
+        ]
+      },
+      {
+        "num": "2:39",
+        "greek": "Καὶ ὡς* ἐτέλεσαν** πάντα / τὰ κατὰ τὸν νόμον κυρίου, / ἐπέστρεψαν*** / εἰς τὴν Γαλιλαίαν εἰς πόλιν ἑαυτῶν****Ναζαρέθ.",
+        "summary": "아기부모들이 주님의 율법에 따라 모든 일들을 마쳤을 때에, 그들은 갈릴리 자기들의 마을 나사렛으로 되돌아갔다.",
+        "note": "*종속접속사 (ὡς~할 때, 후에) **직.과.능.3복 (τελέω끝내다, 마치다) ***직.과.능.3복 (ἐπιστρέφω되돌아가다), ἐπί~쪽으로+στρέφω돌다, 돌리다 ****재귀대명사.소.3남복 (ἑαυτοῦ자신의)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "아기의 부모는 주님의 율법에 규정된 모든 일을 마친 뒤에, 갈릴리의 자기네 고향 동네 나사렛에 돌아왔다."
+          },
+          {
+            "label": "새한글",
+            "text": "주님의 율법에 맞추어 모든 일을 끝내고서, 그들은 갈릴래아에 있는 자기들의 도시 나사렛으로 돌아왔다."
+          },
+          {
+            "label": "NIV",
+            "text": "When Joseph and Mary had done everything required by the Law of the Lord, they returned to Galilee to their own town of Nazareth."
+          },
+          {
+            "label": "KJV",
+            "text": "And when they had performed all things according to the law of the Lord, they returned into Galilee, to their own city Nazareth."
+          }
+        ]
+      },
+      {
+        "num": "2:40",
+        "greek": "Τὸ δὲ παιδίον ηὔξανεν* / καὶ ἐκραταιοῦτο** / πληρούμενον***σοφίᾳ,****/καὶ χάρις* θεοῦ ἦν** ἐπ’ αὐτό.",
+        "summary": "그 아이가 자라나고 강해지면서 지혜로 가득 채워진다. 그리고 하나님의 은혜가 아이 위에 있었다.",
+        "note": "*직.미완료.능.3단 (αὐξάνω자라다, 성장하다) **직.미완료.수.3단 (κραταιόω강하게 하다), κράτος힘, 능력 ***분.현.수.주.중단 (πληρόω가득 채우다) ****명.여격.여단 (σοφία지혜) *명.주.여단 (χάρις은혜) **직.미완료.능.3단 (εἰμί이다, 있다)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "아기는 자라나면서 튼튼해지고, 지혜로 가득 차게 되었고, 또 하나님의 은혜가 그와 함께 하였다."
+          },
+          {
+            "label": "새한글",
+            "text": "그 아이가 자라나고 강해져 가면서, 지혜가 가득해졌다. 또 하나님의 은혜가 그 아이 위에 있었다."
+          },
+          {
+            "label": "NIV",
+            "text": "And the child grew and became strong; he was filled with wisdom, and the grace of God was on him."
+          },
+          {
+            "label": "KJV",
+            "text": "And the child grew, and waxed strong in spirit, filled with wisdom: and the grace of God was upon him."
+          }
+        ]
+      }
+    ]
   }
 ]
