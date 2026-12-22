@@ -112,7 +112,7 @@ var WFMarks=(function(){
   function later(){clearTimeout(timer);timer=setTimeout(check,180)}
 
   /* ---- 손글씨 ---- */
-  var inkOn=false,tool='h:y',told=false,band,wide=2.4,hist=[],layer,dock,live,cur=null,touches={},penSeen=false,move=true,vel=0,glide,erased=false;
+  var inkOn=false,tool='h:y',told=false,band,wide=2.4,hist=[],layer,dock,live,cur=null,touches={},penSeen=false,move=true,vel=0,glide,tap=null,erased=false;
   var NS='http://www.w3.org/2000/svg';
   function pathD(p){
     if(p.length<2)return 'M'+p[0]+'l.001 0';
@@ -216,6 +216,7 @@ var WFMarks=(function(){
       try{layer.setPointerCapture(e.pointerId)}catch(x){}
       if(e.pointerType==='touch'){
         if(cur&&cur.type==='pen')return; /* 펜으로 쓰는 중에 닿은 손바닥은 무시 */
+        tap=move?{id:e.pointerId,x:e.clientX,y:e.clientY,t:Date.now()}:null;
         if(isNative())return;
         cancelAnimationFrame(glide);vel=0;touches[e.pointerId]=e.clientY;
         if(move||ids().length>1){drop();return} /* 이동 상태의 손가락, 또는 두 손가락은 화면 이동 */
@@ -243,6 +244,14 @@ var WFMarks=(function(){
       }
     });
     function end(e){
+      /* 이동 상태에서 손가락으로 톡 누르면 막 아래의 링크·단추를 눌러 준다 */
+      if(tap&&tap.id===e.pointerId){
+        var k=tap;tap=null;
+        if(e.type==='pointerup'&&Date.now()-k.t<600&&Math.hypot(e.clientX-k.x,e.clientY-k.y)<10){
+          var hit=under(function(){var n=document.elementFromPoint(k.x,k.y);return n&&n.closest&&n.closest('a,button')});
+          if(hit){delete touches[e.pointerId];hit.click();return}
+        }
+      }
       if(cur&&cur.id===e.pointerId){var c=cur;drop();
         if(isText()){if(e.type==='pointerup'&&c.range&&(pending=selected(c.range)))apply(tool[0],tool[2],true)}
         else if(tool==='x'){if(erased)save()}else if(e.type==='pointerup'&&(c.type!=='touch'||c.p.length>2))commit(c.p)} /* 손가락이 살짝 닿은 점은 무시 */
