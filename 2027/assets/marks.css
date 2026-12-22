@@ -32,6 +32,7 @@ sup mark.mk{text-decoration:none}
 
 .ink-btn{position:fixed;left:16px;bottom:22px;z-index:40;height:48px;padding:0 18px;border-radius:999px;background:var(--ink,#1C1C1C);color:var(--bg,#fff);font-size:14.5px;font-weight:700;box-shadow:var(--shadow,0 4px 16px rgba(0,0,0,.12))}
 .ink-layer{position:fixed;top:0;right:0;bottom:0;left:0;z-index:28;display:none;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ink-layer.native{touch-action:pan-x pan-y}
 .ink-layer.show{display:block}.ink-layer.erase{cursor:cell}
 .ink-layer svg{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible}
 .ink{position:absolute;z-index:5;width:1em;height:1em;overflow:visible;pointer-events:none}
