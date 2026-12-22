@@ -2,6 +2,20 @@
    글자가 들어 있는 블록마다 data-k(절+종류)가 붙어 있고, 표시는 그 블록 안의 글자 위치로,
    손글씨 획은 가장 가까운 블록 기준 비율(위치)과 em(모양)으로 저장해 글씨 크기·화면 폭이 바뀌어도 따라간다. */
 var WFMarks=(function(){
+  /* 휴대폰에 예전 페이지가 남아 있으면 새 버전으로 한 번만 바꿔 연다 (표시는 저장돼 있어 그대로 남는다) */
+  var me=document.currentScript,VER=((me&&me.src.match(/[?&]v=(\w+)/))||[])[1]||'';
+  function fresh(){
+    if(!VER||inkOn)return;
+    fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(h){
+      var v=(h.match(/marks\.js\?v=(\w+)/)||[])[1];
+      if(!v||v<=VER||inkOn||sessionStorage.getItem('wf27-ver')===v)return;
+      sessionStorage.setItem('wf27-ver',v);
+      var u=new URL(location.href);u.searchParams.set('b',v);location.replace(u.href);
+    }).catch(function(){});
+  }
+  fresh();
+  addEventListener('pageshow',function(e){if(e.persisted)fresh()});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)fresh()});
   function $(i){return document.getElementById(i)}
   function say(m){var t=document.createElement('div');t.className='mk-toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},3200)}
   var KEY,data={m:{},ink:[]},root,pop,pending=null,tapMode=false,inPop=false,mouseDown=false,timer;
