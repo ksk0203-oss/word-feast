@@ -2,11 +2,13 @@
    글자가 들어 있는 블록마다 data-k(절+종류)가 붙어 있고, 표시는 그 블록 안의 글자 위치로,
    손글씨 획은 가장 가까운 블록 기준 비율(위치)과 em(모양)으로 저장해 글씨 크기·화면 폭이 바뀌어도 따라간다. */
 var WFMarks=(function(){
+  function $(i){return document.getElementById(i)}
+  function say(m){var t=document.createElement('div');t.className='mk-toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},3200)}
   var KEY,data={m:{},ink:[]},root,pop,pending=null,tapMode=false,inPop=false,mouseDown=false,timer;
   var HL=[['y','노랑'],['g','초록'],['p','분홍']],UL=[['r','빨강'],['b','파랑'],['g','초록']],PEN=[['k','검정'],['r','빨강'],['b','파랑']];
   function blocks(){return [].slice.call(root.querySelectorAll('[data-k]'))}
   function find(k){return blocks().filter(function(b){return b.dataset.k===k})[0]}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){toast('이 브라우저에서는 표시를 저장할 수 없습니다.')}guide()}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){say('이 브라우저에서는 표시를 저장할 수 없습니다.')}guide()}
 
   /* ---- 형광펜·밑줄 ---- */
   function chars(b){
@@ -25,9 +27,24 @@ var WFMarks=(function(){
     return out;
   }
   function paint(b){
-    var html=runs(chars(b)).map(function(r){
-      return r.h||r.u?'<mark class="mk'+(r.h?' hl-'+r.h:'')+(r.u?' ul-'+r.u:'')+'" data-s="'+r.s+'">'+esc(r.t)+'</mark>':esc(r.t)}).join('');
-    b.innerHTML=html;
+    /* 원래 서식(절 번호 sup 등)을 그대로 두고 글자 노드만 감싼다 */
+    if(b._src==null)b._src=b.innerHTML;
+    b.innerHTML=b._src;
+    var rs=runs(chars(b)).filter(function(r){return r.h||r.u});
+    if(rs.length){
+      var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),nodes=[],n,pos=0;
+      while(n=w.nextNode())nodes.push(n);
+      nodes.forEach(function(n){
+        var t=n.data,at=pos,f=document.createDocumentFragment(),i=0;pos+=t.length;
+        rs.forEach(function(r){
+          var s=Math.max(r.s-at,0),e=Math.min(r.s+r.t.length-at,t.length);if(e<=s)return;
+          if(s>i)f.append(t.slice(i,s));
+          var m=document.createElement('mark');m.className='mk'+(r.h?' hl-'+r.h:'')+(r.u?' ul-'+r.u:'');
+          m.dataset.s=r.s;m.dataset.e=r.s+r.t.length;m.textContent=t.slice(s,e);f.append(m);i=e;
+        });
+        if(i){if(i<t.length)f.append(t.slice(i));n.replaceWith(f)}
+      });
+    }
     data.ink.forEach(function(s){if(s.k===b.dataset.k)b.appendChild(inkEl(s))});
   }
   function selected(){
@@ -65,8 +82,9 @@ var WFMarks=(function(){
     var w=pop.offsetWidth,h=pop.offsetHeight,W=document.documentElement.clientWidth;
     /* 터치 기기는 휴대폰 자체 복사 메뉴와 겹치지 않게 화면 아래에 둔다 */
     if(matchMedia('(pointer:coarse)').matches){pop.style.left=(W-w)/2+'px';pop.style.top='auto';pop.style.bottom='calc(18px + env(safe-area-inset-bottom))';return}
-    var top=rect.top-h-10;if(top<64)top=Math.min(rect.bottom+10,innerHeight-h-10);
-    pop.style.bottom='auto';pop.style.top=Math.max(64,top)+'px';
+    var bar=document.querySelector('.bar,.reading-toolbar'),min=(bar?bar.getBoundingClientRect().bottom:0)+8;
+    var top=rect.top-h-10;if(top<min)top=Math.min(rect.bottom+10,innerHeight-h-10);
+    pop.style.bottom='auto';pop.style.top=Math.max(min,top)+'px';
     pop.style.left=Math.max(8,Math.min(W-w-8,rect.left+rect.width/2-w/2))+'px';
   }
   function hide(){pending=null;tapMode=false;pop.classList.remove('show');document.body.classList.remove('marking')}
@@ -172,8 +190,11 @@ var WFMarks=(function(){
   }
 
   function guide(){var b=$('mkClear');if(b)b.style.visibility=data.ink.length||Object.keys(data.m).length?'':'hidden'}
-  function init(id){
-    KEY='wf27-marks:'+id;root=$('ttsScope');
+  /* key: 저장 이름(연도·종류·글 id), scope: 본문을 감싼 요소,
+     tag: data-k가 아직 없는 페이지에서 표시할 블록에 이름을 붙이는 함수 (선택) */
+  function init(key,scope,tag){
+    KEY=key;root=scope;if(tag)tag(root);
+    if(!blocks().length)return;
     try{var d=JSON.parse(localStorage.getItem(KEY));if(d)data={m:d.m||{},ink:d.ink||[]}}catch(e){}
     var g=document.createElement('div');g.className='mk-guide';
     g.innerHTML='<span>글자를 드래그하거나 길게 눌러 선택하면 형광펜·밑줄을 칠 수 있습니다.</span><button id="mkClear">표시 모두 지우기</button>';
@@ -192,9 +213,12 @@ var WFMarks=(function(){
     document.addEventListener('selectionchange',later);
     root.addEventListener('click',function(e){
       var m=e.target.closest('mark.mk');if(!m||inkOn||!getSelection().isCollapsed)return;
-      var s=+m.dataset.s;pending=[{k:m.closest('[data-k]').dataset.k,s:s,e:s+m.textContent.length}];show(m.getBoundingClientRect(),true);
+      pending=[{k:m.closest('[data-k]').dataset.k,s:+m.dataset.s,e:+m.dataset.e}];show(m.getBoundingClientRect(),true);
     });
     buildInk();blocks().forEach(paint);guide();
   }
-  return {init:init};
+  /* 카드(선택자)마다 그 안의 블록(선택자)에 '카드:순서' 이름을 붙인다 */
+  function tagCards(sets){return function(root){sets.forEach(function(s){
+    root.querySelectorAll(s[1]).forEach(function(c,i){c.querySelectorAll(s[2]).forEach(function(b,n){b.dataset.k=s[0]+i+':'+n})})})}}
+  return {init:init,tagCards:tagCards};
 })();
