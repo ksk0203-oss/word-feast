@@ -42,3 +42,32 @@ sup mark.mk{text-decoration:none}
 .ink-dock i.u{width:22px;height:26px;border-radius:0;border-bottom:4px solid;font-size:15px}
 .mk-toast{width:max-content;max-width:calc(100vw - 32px);pointer-events:none;line-height:1.6}
 @media(max-width:640px){.ink-dock .txt{padding:0 7px}}
+mark.nt:not(.ul-r):not(.ul-b):not(.ul-g){text-decoration:underline dotted 2px var(--mute,#888);text-underline-offset:.28em}
+mark.nt-end::after{content:"📝";font-size:.78em;margin-left:.12em}
+.mk-pop{z-index:56;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 16px)}
+.mk-pop .mk-peek{flex:1 0 100%;width:0;height:auto;max-height:7.5em;overflow:auto;display:block;padding:8px 10px;margin-bottom:4px;background:rgba(255,255,255,.1);text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;font-weight:500;line-height:1.6}
+@media(max-width:640px){.mk-pop button{min-width:33px}.mk-pop .txt{padding:0 6px}}
+.mk-sheet{position:fixed;top:0;right:0;bottom:0;left:0;z-index:80;display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 16px;background:rgba(10,6,40,.45)}
+.mk-sheet>div{width:100%;max-width:480px;padding:18px;border-radius:20px;background:var(--surface,#fff);color:var(--ink,#1C1C1C);box-shadow:0 12px 40px rgba(10,6,40,.35)}
+.mk-sheet .q{max-height:4.8em;overflow:auto;padding-left:10px;border-left:3px solid var(--c,#5B4FE0);font-size:14px;line-height:1.6;color:var(--mute,#6A6A6A)}
+.mk-sheet textarea{display:block;width:100%;margin-top:12px;padding:12px;border-radius:12px;border:1px solid var(--line,#E0E0E0);background:var(--surface-2,#F0F0F0);color:inherit;font:inherit;font-size:16px;line-height:1.7;resize:vertical}
+.mk-sheet .row{display:flex;gap:8px;margin-top:12px}.mk-sheet .row span{flex:1}
+.mk-sheet button,.ml-btn{min-height:42px;padding:0 16px;border-radius:12px;background:var(--surface-2,#F0F0F0);color:var(--ink,#1C1C1C);font-size:14.5px;font-weight:700}
+.mk-sheet .ok,.ml-btn.ok{background:var(--ink,#1C1C1C);color:var(--bg,#fff)}
+.mk-all{display:block;width:fit-content;margin:26px auto 0;padding:11px 18px;border-radius:999px;background:var(--surface,#fff);border:1px solid var(--line,#E0E0E0);color:var(--ink,#1C1C1C);font-size:14px;font-weight:700}
+@keyframes mkFlash{0%,60%{outline-color:var(--c,#5B4FE0)}100%{outline-color:transparent}}
+.mk-flash{outline:3px solid transparent;outline-offset:3px;border-radius:3px;animation:mkFlash 2.1s ease-out}
+@media print{.mk-all,.mk-sheet{display:none!important}}
+
+/* ---------- 내 표시 모아보기 ---------- */
+.ml-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ml-card{margin-top:16px;padding:20px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.ml-card h3{font-size:18px;line-height:1.4;color:var(--ink)}.ml-card .sub{font-size:13.5px;color:var(--mute)}
+.ml-card>p{font-size:15px;line-height:1.8}.ml-card .ml-tools{margin-top:12px}
+.ml-item{display:block;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--surface-2);color:var(--body)}
+.ml-item small{display:block;margin-bottom:3px;font-size:12.5px;font-weight:700;color:var(--mute)}
+.ml-item .t{font-size:16px;line-height:1.85;overflow-wrap:anywhere}
+.ml-item .memo{margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--surface);color:var(--ink);font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.ml-chip{min-height:38px;padding:0 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:13.5px;font-weight:700}
+.ml-chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ml-btn:focus-visible,.ml-chip:focus-visible,.ml-item:focus-visible,.mk-all:focus-visible,.mk-sheet button:focus-visible{outline:2px solid #8F84FF;outline-offset:2px}

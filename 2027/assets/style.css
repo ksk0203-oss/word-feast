@@ -1,6 +1,9 @@
 
+/* 헬라어(악센트·숨표 포함) 전용. 헬라어 글자에만 쓰이고 한글·영문은 그대로 */
+@font-face{font-family:"WF Greek";font-weight:100 900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/noto-sans@5.3.1/files/noto-sans-greek-wght-normal.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:"WF Greek";font-weight:100 900;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/noto-sans@5.3.1/files/noto-sans-greek-ext-wght-normal.woff2) format("woff2");unicode-range:U+1F00-1FFF}
 :root{
-  --font:-apple-system,BlinkMacSystemFont,"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font:"WF Greek",-apple-system,BlinkMacSystemFont,"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --bg:#F6F5FB; --surface:#FFFFFF; --surface-2:#EFEDF8; --ink:#1B1A2E; --body:#3A3A3A; --mute:#6A6885; --line:rgba(27,26,46,.09);
   --shadow:0 1px 2px rgba(27,26,46,.05),0 8px 28px rgba(60,50,140,.10);
   --glass:rgba(255,255,255,.72);

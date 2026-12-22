@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14122B">
+<meta name="robots" content="noindex">
+<title>내 표시 모아보기 — 말씀잔치 2027</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="assets/style.css?v=20261222h">
+<link rel="stylesheet" href="assets/marks.css?v=20261222h">
+</head>
+<body>
+<section id="detail" data-s="advent">
+  <div class="d-hero"><div class="d-hero-in">
+    <div class="nav-row"><a class="back" href="index.html">← 목차</a></div>
+    <h2 class="d-title">내 표시 모아보기</h2>
+    <p class="d-scr">형광펜, 밑줄, 메모를 주일별로 모았습니다.</p>
+  </div></div>
+  <div class="d-body">
+    <div class="ml-card" style="margin-top:0">
+      <h3>백업</h3>
+      <p>표시는 이 기기의 이 브라우저에만 저장됩니다. 파일로 내보내 두면 잃어버리지 않고, 다른 기기에서 불러와 이어 쓸 수 있습니다.</p>
+      <p class="sub" id="mlLast"></p>
+      <div class="ml-tools"><button class="ml-btn ok" id="mlOut">파일로 내보내기</button><button class="ml-btn" id="mlIn">파일 불러오기</button></div>
+      <input type="file" id="mlFile" accept=".json,application/json,text/plain" hidden>
+    </div>
+    <div class="ml-tools" id="mlFilter" role="group" aria-label="골라 보기"></div>
+    <div id="mlList"></div>
+  </div>
+</section>
+<button class="fab" id="fab" aria-label="맨 위로">↑</button>
+<div class="track" id="track"><div class="thumb" id="thumb"></div></div>
+<script src="assets/app.js?v=20261124b"></script>
+<script src="assets/marks.js?v=20261222h"></script>
+<script src="assets/marks-list.js?v=20261222h"></script>
+</body>
+</html>

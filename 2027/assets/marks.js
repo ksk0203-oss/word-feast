@@ -18,34 +18,40 @@ var WFMarks=(function(){
   document.addEventListener('visibilitychange',function(){if(!document.hidden)fresh()});
   function $(i){return document.getElementById(i)}
   function say(m){var t=document.createElement('div');t.className='mk-toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},3200)}
-  var KEY,data={m:{},ink:[]},root,pop,pending=null,tapMode=false,inPop=false,mouseDown=false,timer;
+  var KEY,data={m:{},ink:[],n:[]},root,pop,pending=null,tapMode=false,inPop=false,mouseDown=false,timer;
   var HL=[['y','노랑'],['g','초록'],['p','분홍']],UL=[['r','빨강'],['b','파랑'],['g','초록']],PEN=[['k','검정'],['r','빨강'],['b','파랑']];
   var HEX={h:{y:'#FFE45C',g:'#A9E8A4',p:'#FFB5D3'},u:{r:'#FF6B6D',b:'#6EA3FF',g:'#4CCB86'},p:{k:'#000',r:'#E5383B',b:'#2563EB'}};
   function blocks(){return [].slice.call(root.querySelectorAll('[data-k]'))}
   function find(k){return blocks().filter(function(b){return b.dataset.k===k})[0]}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){say('이 브라우저에서는 표시를 저장할 수 없습니다.')}guide()}
+  function save(){if(navigator.storage&&navigator.storage.persist&&!save.asked){save.asked=1;navigator.storage.persist().catch(function(){})}
+    try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){say('이 브라우저에서는 표시를 저장할 수 없습니다.')}guide()}
 
   /* ---- 형광펜·밑줄 ---- */
+  /* 원문이 고쳐졌으면 같은 글귀를 찾아간다. 없거나 여러 곳이면 표시하지 않는다(기록은 남음) */
+  function locate(t,r){
+    if(t.substr(r.s,r.t.length)===r.t)return r.s;
+    var s=t.indexOf(r.t);return s<0||t.indexOf(r.t,s+1)>=0?-1:s;
+  }
   function chars(b){
-    var t=b.textContent,h=new Array(t.length),u=new Array(t.length);
+    var t=b.textContent,h=new Array(t.length),u=new Array(t.length),n=new Array(t.length);
     (data.m[b.dataset.k]||[]).forEach(function(r){
-      var s=r.s;
-      if(t.substr(s,r.t.length)!==r.t){s=t.indexOf(r.t);if(s<0||t.indexOf(r.t,s+1)>=0)return} /* 원문이 고쳐졌으면 같은 글귀를 찾아간다 */
+      var s=locate(t,r);if(s<0)return;
       for(var i=s;i<s+r.t.length;i++){if(r.h)h[i]=r.h;if(r.u)u[i]=r.u}
     });
-    return {t:t,h:h,u:u};
+    data.n.forEach(function(q){if(q.k!==b.dataset.k)return;var s=locate(t,q);if(s>=0)for(var i=s;i<s+q.t.length;i++)n[i]=q.i});
+    return {t:t,h:h,u:u,n:n};
   }
-  function runs(c){
+  function runs(c,notes){
     var out=[],i=0;
-    while(i<c.t.length){var j=i+1;while(j<c.t.length&&c.h[j]===c.h[i]&&c.u[j]===c.u[i])j++;
-      out.push({s:i,t:c.t.slice(i,j),h:c.h[i],u:c.u[i]});i=j}
+    while(i<c.t.length){var j=i+1;while(j<c.t.length&&c.h[j]===c.h[i]&&c.u[j]===c.u[i]&&(!notes||c.n[j]===c.n[i]))j++;
+      var o={s:i,t:c.t.slice(i,j),h:c.h[i],u:c.u[i]};if(notes){o.n=c.n[i];o.last=c.n[i]&&c.n[j]!==c.n[i]}out.push(o);i=j}
     return out;
   }
   function paint(b){
     /* 원래 서식(절 번호 sup 등)을 그대로 두고 글자 노드만 감싼다 */
     if(b._src==null)b._src=b.innerHTML;
     b.innerHTML=b._src;
-    var rs=runs(chars(b)).filter(function(r){return r.h||r.u});
+    var rs=runs(chars(b),true).filter(function(r){return r.h||r.u||r.n});
     if(rs.length){
       var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),nodes=[],n,pos=0;
       while(n=w.nextNode())nodes.push(n);
@@ -54,7 +60,7 @@ var WFMarks=(function(){
         rs.forEach(function(r){
           var s=Math.max(r.s-at,0),e=Math.min(r.s+r.t.length-at,t.length);if(e<=s)return;
           if(s>i)f.append(t.slice(i,s));
-          var m=document.createElement('mark');m.className='mk'+(r.h?' hl-'+r.h:'')+(r.u?' ul-'+r.u:'');
+          var m=document.createElement('mark');m.className='mk'+(r.h?' hl-'+r.h:'')+(r.u?' ul-'+r.u:'')+(r.n?' nt':'')+(r.last&&r.s+r.t.length-at<=t.length?' nt-end':'');
           m.dataset.s=r.s;m.dataset.e=r.s+r.t.length;m.textContent=t.slice(s,e);f.append(m);i=e;
         });
         if(i){if(i<t.length)f.append(t.slice(i));n.replaceWith(f)}
@@ -93,15 +99,48 @@ var WFMarks=(function(){
   }
   function show(rect,tap){
     tapMode=!!tap;
-    pop.querySelectorAll('[data-f]').forEach(function(b){b.classList.toggle('on',b.dataset.f!=='all'&&every(b.dataset.f,b.dataset.v))});
+    var q=noteAt(pending[0]),pv=pop.querySelector('.mk-peek');pv.textContent=q?q.x:'';pv.style.display=q?'':'none';
+    pop.querySelector('.mk-memo').textContent=q?'📝 고치기':'📝 메모';
+    pop.querySelectorAll('[data-v]').forEach(function(b){b.classList.toggle('on',every(b.dataset.f,b.dataset.v))});
     pop.classList.add('show');document.body.classList.add('marking');
     var w=pop.offsetWidth,h=pop.offsetHeight,W=document.documentElement.clientWidth;
     /* 터치 기기는 휴대폰 자체 복사 메뉴와 겹치지 않게 화면 아래에 둔다 */
-    if(matchMedia('(pointer:coarse)').matches){pop.style.left=(W-w)/2+'px';pop.style.top='auto';pop.style.bottom='calc(18px + env(safe-area-inset-bottom))';return}
+    if(!tap&&matchMedia('(pointer:coarse)').matches){pop.style.left=(W-w)/2+'px';pop.style.top='auto';pop.style.bottom='calc(18px + env(safe-area-inset-bottom))';return}
     var bar=document.querySelector('.bar,.reading-toolbar'),min=(bar?bar.getBoundingClientRect().bottom:0)+8;
     var top=rect.top-h-10;if(top<min)top=Math.min(rect.bottom+10,innerHeight-h-10);
     pop.style.bottom='auto';pop.style.top=Math.max(min,top)+'px';
     pop.style.left=Math.max(8,Math.min(W-w-8,rect.left+rect.width/2-w/2))+'px';
+  }
+  /* ---- 메모 ---- */
+  function noteAt(p){
+    var b=p&&find(p.k);if(!b)return null;
+    var n=chars(b).n,id;for(var i=p.s;i<p.e&&!id;i++)id=n[i];
+    return data.n.filter(function(q){return q.i===id})[0]||null;
+  }
+  function openMark(m){
+    pending=[{k:m.closest('[data-k]').dataset.k,s:+m.dataset.s,e:+m.dataset.e}];show(m.getBoundingClientRect(),true);
+  }
+  function openNote(){
+    var p=pending&&pending[0];if(!p)return;
+    var q=noteAt(p),b=find(p.k),t=q?q.t:b.textContent.slice(p.s,p.e);
+    getSelection().removeAllRanges();hide();
+    var w=document.createElement('div');w.className='mk-sheet';
+    w.innerHTML='<div role="dialog" aria-modal="true" aria-label="메모"><p class="q"></p><textarea rows="5" placeholder="메모를 적어 주세요"></textarea><div class="row">'+(q?'<button data-a="del">메모 삭제</button>':'')+'<span></span><button data-a="no">취소</button><button class="ok" data-a="ok">저장</button></div></div>';
+    w.querySelector('.q').textContent=t.replace(/\s+/g,' ');
+    var a=w.querySelector('textarea');if(q)a.value=q.x;
+    w.onclick=function(e){
+      var c=e.target.closest('button');if(!c)return;
+      var x=a.value.trim(),f=c.dataset.a;
+      if(f==='del'&&!confirm('이 메모를 삭제할까요?'))return;
+      w.remove();
+      if(f==='no'||(f==='ok'&&!x&&!q))return;
+      snap();
+      if(f==='del'||!x)data.n=data.n.filter(function(o){return o!==q});
+      else if(q)data.n=data.n.map(function(o){return o===q?{i:q.i,k:q.k,s:q.s,t:q.t,x:x,d:Date.now()}:o});
+      else data.n=data.n.concat({i:Date.now().toString(36)+Math.random().toString(36).slice(2,6),k:p.k,s:p.s,t:t,x:x,d:Date.now()});
+      paint(b);save();
+    };
+    document.body.appendChild(w);a.focus();
   }
   function hide(){pending=null;tapMode=false;pop.classList.remove('show');document.body.classList.remove('marking')}
   function check(){
@@ -141,7 +180,7 @@ var WFMarks=(function(){
       p:pts.map(function(p){return [+((p[0]-cx)/f).toFixed(3),+((p[1]-cy)/f).toFixed(3)]})};
     data.ink.push(s);best.appendChild(inkEl(s));save();
   }
-  function snap(){hist.push({m:JSON.stringify(data.m),ink:data.ink.slice()});if(hist.length>60)hist.shift()}
+  function snap(){hist.push({m:JSON.stringify(data.m),ink:data.ink.slice(),n:data.n.slice()});if(hist.length>60)hist.shift()}
   function eraseAt(x,y){
     var keep=data.ink.filter(function(s){
       var b=find(s.k);if(!b)return true;
@@ -206,8 +245,8 @@ var WFMarks=(function(){
       if(b.dataset.t){setTool(b.dataset.t);if(!penSeen)setMove(false)}
       else if(b.dataset.a==='move')setMove(!move);
       else if(b.dataset.a==='done')setInk(false);
-      else if(b.dataset.a==='clear'){if(confirm('이 페이지의 형광펜·밑줄·손글씨를 모두 지울까요?')){snap();data={m:{},ink:[]};blocks().forEach(paint);save()}}
-      else if(hist.length){var h=hist.pop();data={m:JSON.parse(h.m),ink:h.ink};blocks().forEach(paint);save()}
+      else if(b.dataset.a==='clear'){if(confirm('이 페이지의 형광펜·밑줄·손글씨·메모를 모두 지울까요?')){snap();data={m:{},ink:[],n:[]};blocks().forEach(paint);save()}}
+      else if(hist.length){var h=hist.pop();data={m:JSON.parse(h.m),ink:h.ink,n:h.n};blocks().forEach(paint);save()}
     };
     setTool(tool);
     document.addEventListener('pointerdown',function(e){if(e.pointerType==='pen')sawPen()},true);
@@ -249,8 +288,8 @@ var WFMarks=(function(){
       if(tap&&tap.id===e.pointerId){
         var k=tap;tap=null;
         if(e.type==='pointerup'&&Date.now()-k.t<600&&Math.hypot(e.clientX-k.x,e.clientY-k.y)<10){
-          var hit=under(function(){var n=document.elementFromPoint(k.x,k.y);return n&&n.closest&&n.closest('a,button')});
-          if(hit){delete touches[e.pointerId];hit.click();return}
+          var hit=under(function(){var n=document.elementFromPoint(k.x,k.y);return n&&n.closest&&n.closest('a,button,mark.mk')});
+          if(hit){delete touches[e.pointerId];if(hit.matches('mark'))openMark(hit);else hit.click();return}
         }
       }
       if(cur&&cur.id===e.pointerId){var c=cur;drop();
@@ -268,29 +307,38 @@ var WFMarks=(function(){
     addEventListener('keydown',function(e){if(e.key==='Escape'){if(inkOn)setInk(false);else hide()}});
   }
 
-  function guide(){dock.querySelector('[data-a=clear]').style.visibility=data.ink.length||Object.keys(data.m).length?'':'hidden'}
+  function guide(){dock.querySelector('[data-a=clear]').style.visibility=data.ink.length||data.n.length||Object.keys(data.m).length?'':'hidden'}
   /* key: 저장 이름(연도·종류·글 id), scope: 본문을 감싼 요소,
      tag: data-k가 아직 없는 페이지에서 표시할 블록에 이름을 붙이는 함수 (선택) */
   function init(key,scope,tag){
     KEY=key;root=scope;if(tag)tag(root);
     if(!blocks().length)return;
-    try{var d=JSON.parse(localStorage.getItem(KEY));if(d)data={m:d.m||{},ink:d.ink||[]}}catch(e){}
+    try{var d=JSON.parse(localStorage.getItem(KEY));if(d)data={m:d.m||{},ink:d.ink||[],n:d.n||[]}}catch(e){}
     pop=document.createElement('div');pop.className='mk-pop';pop.setAttribute('role','toolbar');pop.setAttribute('aria-label','형광펜과 밑줄');
-    pop.innerHTML=HL.map(function(c){return '<button data-f="h" data-v="'+c[0]+'" aria-label="'+c[1]+' 형광펜" title="'+c[1]+' 형광펜"><i style="background:'+HEX.h[c[0]]+'"></i></button>'}).join('')+'<hr>'+
+    pop.innerHTML='<button class="mk-peek" data-f="note"></button>'+HL.map(function(c){return '<button data-f="h" data-v="'+c[0]+'" aria-label="'+c[1]+' 형광펜" title="'+c[1]+' 형광펜"><i style="background:'+HEX.h[c[0]]+'"></i></button>'}).join('')+'<hr>'+
       UL.map(function(c){return '<button data-f="u" data-v="'+c[0]+'" aria-label="'+c[1]+' 밑줄" title="'+c[1]+' 밑줄"><i class="u" style="border-color:'+HEX.u[c[0]]+'">가</i></button>'}).join('')+
-      '<hr><button class="txt" data-f="all">지우기</button>';
+      '<hr><button class="txt" data-f="all">지우기</button><button class="txt mk-memo" data-f="note">📝 메모</button>';
     document.body.appendChild(pop);
     pop.addEventListener('pointerdown',function(){inPop=true;setTimeout(function(){inPop=false},700)});
     pop.addEventListener('mousedown',function(e){e.preventDefault()});
-    pop.onclick=function(e){var b=e.target.closest('button');if(b)apply(b.dataset.f,b.dataset.v)};
+    pop.onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.f==='note')openNote();else apply(b.dataset.f,b.dataset.v)};
     document.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&!navigator.maxTouchPoints)mouseDown=true;if(tapMode&&!pop.contains(e.target))hide()});
     ['pointerup','pointercancel'].forEach(function(n){document.addEventListener(n,function(){mouseDown=false;later()})});
     document.addEventListener('selectionchange',later);
     root.addEventListener('click',function(e){
       var m=e.target.closest('mark.mk');if(!m||inkOn||!getSelection().isCollapsed)return;
-      pending=[{k:m.closest('[data-k]').dataset.k,s:+m.dataset.s,e:+m.dataset.e}];show(m.getBoundingClientRect(),true);
+      openMark(m);
     });
     buildInk();blocks().forEach(paint);guide();
+    var pg=root.querySelector('.pager');
+    if(pg){var all=document.createElement('a');all.className='mk-all';all.href='../marks.html';all.textContent='📒 내 표시 모아보기';root.insertBefore(all,pg)}
+    /* 모아보기에서 넘어온 자리로 이동: go=블록이름@글자위치 */
+    var go=new URLSearchParams(location.search).get('go');
+    if(go)setTimeout(function(){
+      var i=go.lastIndexOf('@'),b=find(go.slice(0,i)),at=+go.slice(i+1);if(!b)return;
+      var m=[].filter.call(b.querySelectorAll('mark.mk'),function(x){return +x.dataset.s<=at&&at<+x.dataset.e})[0]||b;
+      m.scrollIntoView({block:'center',behavior:'instant'});m.classList.add('mk-flash');setTimeout(function(){m.classList.remove('mk-flash')},2200);
+    },400);
   }
   /* 카드(선택자)마다 그 안의 블록(선택자)에 '카드:순서' 이름을 붙인다 */
   function tagCards(sets){return function(root){sets.forEach(function(s){
