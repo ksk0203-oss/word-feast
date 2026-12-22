@@ -66,6 +66,9 @@ var WFSpeech=(function(){
   var S=window.speechSynthesis,U=window.SpeechSynthesisUtterance;
   var UA=navigator.userAgent||'',ANDROID=/Android/i.test(UA);
   var q=[],i=0,rate=1,on=false,run=0,cur=null,timer=null,fails=0,bad={},opt={},cutAt=0;
+  /* PC 크롬의 'Google 한국의'는 지정한 값보다 훨씬 빨리 읽어 소리가 뭉개진다(실측: 1.25→1.42배, 1.5→1.97배).
+     실제로 1.25배·1.5배가 되는 값으로 바꿔 넣는다. 다른 음성은 그대로 둔다. */
+  function realRate(v){return v&&v.localService===false&&/^google/i.test(v.name||'')?1+(rate-1)*.6:rate}
   function key(v){return (v.voiceURI||'')+'|'+v.name}
   function score(v){
     var n=(v.name||'')+' '+(v.voiceURI||''),s=0;
@@ -109,7 +112,7 @@ var WFSpeech=(function(){
   function fail(why){stop();help(why)}
   function speak(){
     var my=++run,settled=false,started=false,v=best(),t0=Date.now(),idle=0;
-    var u=new U(q[i]);u.lang='ko-KR';u.rate=rate;u.volume=1;if(v)u.voice=v;
+    var u=new U(q[i]);u.lang='ko-KR';u.rate=realRate(v);u.volume=1;if(v)u.voice=v;
     cur=u; /* 재생 중 메모리에서 지워지면 onend가 오지 않는 브라우저가 있어 붙잡아 둔다 */
     function live(){return on&&my===run&&!settled}
     function next(){
