@@ -17,7 +17,7 @@ var WFMarks=(function(){
   addEventListener('pageshow',function(e){if(e.persisted)fresh()});
   document.addEventListener('visibilitychange',function(){if(!document.hidden)fresh()});
   function $(i){return document.getElementById(i)}
-  function say(m){var t=document.createElement('div');t.className='mk-toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},3200)}
+  function say(m){document.querySelectorAll('.mk-toast').forEach(function(x){x.remove()});var t=document.createElement('div');t.className='mk-toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},3200)}
   var KEY,data={m:{},ink:[],n:[]},root,pop,pending=null,tapMode=false,inPop=false,mouseDown=false,timer;
   var HL=[['y','노랑'],['g','초록'],['p','분홍']],UL=[['r','빨강'],['b','파랑'],['g','초록']],PEN=[['k','검정'],['r','빨강'],['b','파랑']];
   var HEX={h:{y:'#FFE45C',g:'#A9E8A4',p:'#FFB5D3'},u:{r:'#FF6B6D',b:'#6EA3FF',g:'#4CCB86'},p:{k:'#000',r:'#E5383B',b:'#2563EB'}};
@@ -207,13 +207,24 @@ var WFMarks=(function(){
     r.setStart(s.startContainer,s.startOffset);r.setEnd(e.startContainer,e.startOffset);cur.range=r;
     var u=tool[0]==='u',d='';
     [].forEach.call(r.getClientRects(),function(q){if(q.width<1||q.height>90)return;var t=u?q.bottom-3:q.top;d+='M'+q.left+' '+t+'H'+q.right+'V'+q.bottom+'H'+q.left+'Z'});
-    band.style.fill='var(--'+(u?'ul-':'hl-')+tool[2]+')';band.setAttribute('d',d);
+    band.style.fill=tool==='m'?'rgba(120,108,240,.38)':'var(--'+(u?'ul-':'hl-')+tool[2]+')';band.setAttribute('d',d);
   }
   function eraseMark(x,y){
     var m=under(function(){var n=document.elementFromPoint(x,y);return n&&n.closest&&n.closest('mark.mk')});
     if(m){pending=[{k:m.closest('[data-k]').dataset.k,s:+m.dataset.s,e:+m.dataset.e}];apply('all')}
   }
-  function isText(){return tool[1]===':'}
+  function isText(){return tool==='m'||tool[1]===':'}
+  /* 메모 도구로 톡 누른 자리: 이미 표시·메모가 있으면 그곳, 아니면 낱말 하나 */
+  function wordAt(x,y){
+    var n=under(function(){return document.elementFromPoint(x,y)}),m=n&&n.closest&&n.closest('mark.mk'),b=n&&n.closest&&n.closest('[data-k]');
+    if(!b||!root.contains(b))return null;
+    if(m)return [{k:b.dataset.k,s:+m.dataset.s,e:+m.dataset.e}];
+    var c=caret(x,y);if(!c||!b.contains(c.startContainer))return null;
+    var r=document.createRange();r.selectNodeContents(b);r.setEnd(c.startContainer,c.startOffset);
+    var t=b.textContent,i=r.toString().length,e=i;
+    while(i>0&&!/\s/.test(t[i-1]))i--;while(e<t.length&&!/\s/.test(t[e]))e++;
+    return e>i?[{k:b.dataset.k,s:i,e:e}]:null;
+  }
   function drop(){cur=null;live.setAttribute('d','');band.setAttribute('d','')}
   /* 손가락: move=true면 화면 이동, false면 쓰기. 펜슬·마우스는 언제나 쓰기.
      펜슬을 한 번이라도 쓴 기기는 기억해 두고 색을 바꿔도 손가락은 계속 이동으로 둔다. */
@@ -235,14 +246,19 @@ var WFMarks=(function(){
     if(on&&!told&&TOUCH){told=true;try{localStorage.setItem('wf27-told','1')}catch(e){}say(penSeen?'펜슬로 쓰고, 손가락으로 화면을 움직이세요.':'색을 누르면 쓰기, ✋ 이동을 누르면 화면 움직이기입니다.')}}
   function buildInk(){
     layer=document.createElement('div');layer.className='ink-layer';layer.innerHTML='<svg aria-hidden="true"><path class="band"></path><path></path></svg>';band=layer.querySelector('.band');live=band.nextSibling;
-    dock=document.createElement('div');dock.className='ink-dock';dock.setAttribute('role','toolbar');dock.setAttribute('aria-label','형광펜·밑줄·손글씨 도구');
+    dock=document.createElement('div');dock.className='ink-dock';dock.setAttribute('role','toolbar');dock.setAttribute('aria-label','형광펜·밑줄·손글씨·메모 도구');
     dock.innerHTML=HL.map(function(c){return '<button data-t="h:'+c[0]+'" aria-label="'+c[1]+' 형광펜" title="'+c[1]+' 형광펜"><i class="h" style="background:'+HEX.h[c[0]]+'">가</i></button>'}).join('')+'<hr>'+
       UL.map(function(c){return '<button data-t="u:'+c[0]+'" aria-label="'+c[1]+' 밑줄" title="'+c[1]+' 밑줄"><i class="u" style="border-color:'+HEX.u[c[0]]+'">가</i></button>'}).join('')+'<hr>'+PEN.map(function(c){return '<button data-t="'+c[0]+'" aria-label="'+c[1]+' 펜" title="'+c[1]+' 펜"><i style="background:'+HEX.p[c[0]]+'">✎</i></button>'}).join('')+
-      '<hr class="brk">'+(TOUCH?'':'<span hidden>')+'<button class="txt" data-a="move">✋ 이동</button>'+(TOUCH?'':'</span>')+'<button class="txt" data-t="x">지우개</button><button class="txt" data-a="undo">되돌리기</button><button class="txt" data-a="clear">모두 지우기</button><button class="txt done" data-a="done">완료</button>';
-    var btn=document.createElement('button');btn.className='ink-btn';btn.textContent='🖍️ 형광펜 · 밑줄 · 손글씨';btn.onclick=function(){setInk(true)};
+      '<hr class="brk">'+(TOUCH?'':'<span hidden>')+'<button class="txt" data-a="move">✋ 이동</button>'+(TOUCH?'':'</span>')+'<button class="txt" data-t="m">📝 메모</button><button class="txt" data-t="x">지우개</button><button class="txt" data-a="undo">되돌리기</button><button class="txt" data-a="clear">모두 지우기</button><button class="txt done" data-a="done">완료</button>';
+    var btn=document.createElement('button');btn.className='ink-btn';btn.textContent='🖍️ 형광펜 · 메모 · 손글씨';btn.onclick=function(){setInk(true)};
     document.body.append(layer,dock,btn);
     dock.onclick=function(e){var b=e.target.closest('button');if(!b)return;
-      if(b.dataset.t){setTool(b.dataset.t);if(!penSeen)setMove(false)}
+      if(b.dataset.t){
+        var was=tool;setTool(b.dataset.t);
+        /* 메모는 펜슬을 쓰는 기기에서도 손가락으로 고를 수 있게 한다(위아래로 밀면 그대로 화면 이동) */
+        if(tool==='m'){setMove(false);say('메모할 글을 톡 누르거나 옆으로 문지르세요.')}
+        else if(!penSeen)setMove(false);else if(was==='m')setMove(true);
+      }
       else if(b.dataset.a==='move')setMove(!move);
       else if(b.dataset.a==='done')setInk(false);
       else if(b.dataset.a==='clear'){if(confirm('이 페이지의 형광펜·밑줄·손글씨·메모를 모두 지울까요?')){snap();data={m:{},ink:[],n:[]};blocks().forEach(paint);save()}}
@@ -293,7 +309,12 @@ var WFMarks=(function(){
         }
       }
       if(cur&&cur.id===e.pointerId){var c=cur;drop();
-        if(isText()){if(e.type==='pointerup'&&c.range&&(pending=selected(c.range)))apply(tool[0],tool[2],true)}
+        if(tool==='m'){
+          if(e.type!=='pointerup'){delete touches[e.pointerId];return}
+          var far=Math.hypot(e.clientX-c.p[0][0],e.clientY-c.p[0][1])>=8;
+          pending=far&&c.range?selected(c.range):wordAt(c.p[0][0],c.p[0][1]);
+          if(pending)openNote();
+        }else if(isText()){if(e.type==='pointerup'&&c.range&&(pending=selected(c.range)))apply(tool[0],tool[2],true)}
         else if(tool==='x'){if(erased)save()}else if(e.type==='pointerup'&&(c.type!=='touch'||c.p.length>2))commit(c.p)} /* 손가락이 살짝 닿은 점은 무시 */
       else if(e.pointerId in touches&&ids().length===1)coast();
       delete touches[e.pointerId];
