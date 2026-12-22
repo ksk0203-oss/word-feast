@@ -6,6 +6,7 @@ var WFMarks=(function(){
   function say(m){var t=document.createElement('div');t.className='mk-toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},3200)}
   var KEY,data={m:{},ink:[]},root,pop,pending=null,tapMode=false,inPop=false,mouseDown=false,timer;
   var HL=[['y','노랑'],['g','초록'],['p','분홍']],UL=[['r','빨강'],['b','파랑'],['g','초록']],PEN=[['k','검정'],['r','빨강'],['b','파랑']];
+  var HEX={h:{y:'#FFE45C',g:'#A9E8A4',p:'#FFB5D3'},u:{r:'#FF6B6D',b:'#6EA3FF',g:'#4CCB86'},p:{k:'#000',r:'#E5383B',b:'#2563EB'}};
   function blocks(){return [].slice.call(root.querySelectorAll('[data-k]'))}
   function find(k){return blocks().filter(function(b){return b.dataset.k===k})[0]}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){say('이 브라우저에서는 표시를 저장할 수 없습니다.')}guide()}
@@ -47,9 +48,9 @@ var WFMarks=(function(){
     }
     data.ink.forEach(function(s){if(s.k===b.dataset.k)b.appendChild(inkEl(s))});
   }
-  function selected(){
-    var sel=getSelection();if(!sel.rangeCount||sel.isCollapsed)return null;
-    var r=sel.getRangeAt(0),out=[];
+  function selected(r){
+    if(!r){var sel=getSelection();if(!sel.rangeCount||sel.isCollapsed)return null;r=sel.getRangeAt(0)}
+    var out=[];
     blocks().forEach(function(b){
       if(!r.intersectsNode(b))return;
       var full=document.createRange();full.selectNodeContents(b);
@@ -63,9 +64,10 @@ var WFMarks=(function(){
     return out.length?out:null;
   }
   function every(f,v){return pending.every(function(p){var c=chars(find(p.k));for(var i=p.s;i<p.e;i++)if(c[f][i]!==v)return false;return true})}
-  function apply(f,v){
+  function apply(f,v,keepOn){
     if(!pending)return;
-    if(v&&every(f,v))v=undefined; /* 같은 색을 다시 누르면 해제 */
+    snap();
+    if(v&&!keepOn&&every(f,v))v=undefined; /* 같은 색을 다시 누르면 해제 */
     pending.forEach(function(p){
       var b=find(p.k),c=chars(b);
       for(var i=p.s;i<p.e;i++){if(f==='all')c.h[i]=c.u[i]=undefined;else c[f][i]=v}
@@ -96,7 +98,7 @@ var WFMarks=(function(){
   function later(){clearTimeout(timer);timer=setTimeout(check,180)}
 
   /* ---- 손글씨 ---- */
-  var inkOn=false,tool='k',wide=2.4,hist=[],layer,dock,live,cur=null,touches={},penSeen=false,erased=false;
+  var inkOn=false,tool='h:y',told=false,band,wide=2.4,hist=[],layer,dock,live,cur=null,touches={},penSeen=false,erased=false;
   var NS='http://www.w3.org/2000/svg';
   function pathD(p){
     if(p.length<2)return 'M'+p[0]+'l.001 0';
@@ -125,7 +127,7 @@ var WFMarks=(function(){
       p:pts.map(function(p){return [+((p[0]-cx)/f).toFixed(3),+((p[1]-cy)/f).toFixed(3)]})};
     data.ink.push(s);best.appendChild(inkEl(s));save();
   }
-  function snap(){hist.push(data.ink.slice());if(hist.length>60)hist.shift()}
+  function snap(){hist.push({m:JSON.stringify(data.m),ink:data.ink.slice()});if(hist.length>60)hist.shift()}
   function eraseAt(x,y){
     var keep=data.ink.filter(function(s){
       var b=find(s.k);if(!b)return true;
@@ -138,23 +140,46 @@ var WFMarks=(function(){
     });
     if(keep.length!==data.ink.length){if(!erased){snap();erased=true}data.ink=keep;paintInk()}
   }
-  function drop(){cur=null;live.setAttribute('d','')}
-  function setTool(t){tool=t;layer.classList.toggle('erase',t==='x');dock.querySelectorAll('[data-t]').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)})}
+  /* 문질러 칠하기: 투명 막 아래의 글자 위치를 찾아 시작점~현재점을 범위로 만든다 */
+  function under(fn){layer.style.pointerEvents='none';try{return fn()}finally{layer.style.pointerEvents=''}}
+  function caret(x,y){return under(function(){
+    if(document.caretRangeFromPoint)return document.caretRangeFromPoint(x,y);
+    var p=document.caretPositionFromPoint&&document.caretPositionFromPoint(x,y);if(!p)return null;
+    var r=document.createRange();r.setStart(p.offsetNode,p.offset);return r;
+  })}
+  function sweep(x,y){
+    var c=caret(x,y);if(!c||!root.contains(c.startContainer))return;
+    if(!cur.from){cur.from=c;return}
+    var r=document.createRange(),a=cur.from,back=a.compareBoundaryPoints(Range.START_TO_START,c)>0,s=back?c:a,e=back?a:c;
+    r.setStart(s.startContainer,s.startOffset);r.setEnd(e.startContainer,e.startOffset);cur.range=r;
+    var u=tool[0]==='u',d='';
+    [].forEach.call(r.getClientRects(),function(q){if(q.width<1||q.height>90)return;var t=u?q.bottom-3:q.top;d+='M'+q.left+' '+t+'H'+q.right+'V'+q.bottom+'H'+q.left+'Z'});
+    band.style.fill='var(--'+(u?'ul-':'hl-')+tool[2]+')';band.setAttribute('d',d);
+  }
+  function eraseMark(x,y){
+    var m=under(function(){var n=document.elementFromPoint(x,y);return n&&n.closest&&n.closest('mark.mk')});
+    if(m){pending=[{k:m.closest('[data-k]').dataset.k,s:+m.dataset.s,e:+m.dataset.e}];apply('all')}
+  }
+  function isText(){return tool[1]===':'}
+  function drop(){cur=null;live.setAttribute('d','');band.setAttribute('d','')}
+  function setTool(t){tool=t;layer.classList.toggle('erase',t==='x');layer.classList.toggle('text',isText());dock.querySelectorAll('[data-t]').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)})}
   function setInk(on){inkOn=on;hide();getSelection().removeAllRanges();drop();touches={};hist=[];
-    layer.classList.toggle('show',on);dock.classList.toggle('show',on);document.body.classList.toggle('inking',on)}
+    layer.classList.toggle('show',on);dock.classList.toggle('show',on);document.body.classList.toggle('inking',on);
+    if(on&&!told&&navigator.maxTouchPoints){told=true;say('색을 고르고 글자 위를 문지르세요. 화면은 두 손가락으로 움직입니다.')}}
   function buildInk(){
-    layer=document.createElement('div');layer.className='ink-layer';layer.innerHTML='<svg aria-hidden="true"><path></path></svg>';live=layer.querySelector('path');
-    dock=document.createElement('div');dock.className='ink-dock';dock.setAttribute('role','toolbar');dock.setAttribute('aria-label','손글씨 도구');
-    dock.innerHTML=PEN.map(function(c){return '<button data-t="'+c[0]+'" aria-label="'+c[1]+' 펜" title="'+c[1]+' 펜"><i style="background:'+({k:'#1B1A2E',r:'#E5383B',b:'#2563EB'})[c[0]]+';border:2px solid #fff"></i></button>'}).join('')+
-      '<hr><button class="txt" data-t="x">지우개</button><button class="txt" data-a="undo">되돌리기</button><button class="txt done" data-a="done">완료</button>';
-    var btn=document.createElement('button');btn.className='ink-btn';btn.textContent='✍️ 손글씨';btn.onclick=function(){setInk(true)};
+    layer=document.createElement('div');layer.className='ink-layer';layer.innerHTML='<svg aria-hidden="true"><path class="band"></path><path></path></svg>';band=layer.querySelector('.band');live=band.nextSibling;
+    dock=document.createElement('div');dock.className='ink-dock';dock.setAttribute('role','toolbar');dock.setAttribute('aria-label','형광펜·밑줄·손글씨 도구');
+    dock.innerHTML=HL.map(function(c){return '<button data-t="h:'+c[0]+'" aria-label="'+c[1]+' 형광펜" title="'+c[1]+' 형광펜"><i class="h" style="background:'+HEX.h[c[0]]+'">가</i></button>'}).join('')+'<hr>'+
+      UL.map(function(c){return '<button data-t="u:'+c[0]+'" aria-label="'+c[1]+' 밑줄" title="'+c[1]+' 밑줄"><i class="u" style="border-color:'+HEX.u[c[0]]+'">가</i></button>'}).join('')+'<hr>'+PEN.map(function(c){return '<button data-t="'+c[0]+'" aria-label="'+c[1]+' 펜" title="'+c[1]+' 펜"><i style="background:'+HEX.p[c[0]]+'">✎</i></button>'}).join('')+
+      '<hr class="brk"><button class="txt" data-t="x">지우개</button><button class="txt" data-a="undo">되돌리기</button><button class="txt done" data-a="done">완료</button>';
+    var btn=document.createElement('button');btn.className='ink-btn';btn.textContent='🖍️ 형광펜 · 밑줄 · 손글씨';btn.onclick=function(){setInk(true)};
     document.body.append(layer,dock,btn);
     dock.onclick=function(e){var b=e.target.closest('button');if(!b)return;
       if(b.dataset.t)setTool(b.dataset.t);
       else if(b.dataset.a==='done')setInk(false);
-      else if(hist.length){data.ink=hist.pop();paintInk();save()}
+      else if(hist.length){var h=hist.pop();data={m:JSON.parse(h.m),ink:h.ink};blocks().forEach(paint);save()}
     };
-    setTool('k');
+    setTool(tool);
     function ids(){return Object.keys(touches)}
     layer.addEventListener('pointerdown',function(e){
       if(e.button>0)return;e.preventDefault();
@@ -166,21 +191,25 @@ var WFMarks=(function(){
         if(penSeen||ids().length>1){drop();return} /* 두 손가락(또는 펜 사용 중 손가락)은 화면 이동 */
       }
       erased=false;cur={id:e.pointerId,type:e.pointerType,p:[[e.clientX,e.clientY]]};
-      if(tool==='x')eraseAt(e.clientX,e.clientY);else{live.style.stroke='var(--pen-'+tool+')';live.setAttribute('stroke-width',wide);live.setAttribute('d',pathD(cur.p))}
+      if(tool==='x'){eraseAt(e.clientX,e.clientY);eraseMark(e.clientX,e.clientY)}else if(isText())sweep(e.clientX,e.clientY);else{live.style.stroke='var(--pen-'+tool+')';live.setAttribute('stroke-width',wide);live.setAttribute('d',pathD(cur.p))}
     });
     layer.addEventListener('pointermove',function(e){
       if(cur&&cur.id===e.pointerId){
         var list=e.getCoalescedEvents?e.getCoalescedEvents():[];if(!list.length)list=[e];
         list.forEach(function(v){var l=cur.p[cur.p.length-1];if(Math.hypot(v.clientX-l[0],v.clientY-l[1])<1.5)return;cur.p.push([v.clientX,v.clientY]);
           if(tool==='x')for(var n=Math.ceil(Math.hypot(v.clientX-l[0],v.clientY-l[1])/8),i=1;i<=n;i++)eraseAt(l[0]+(v.clientX-l[0])*i/n,l[1]+(v.clientY-l[1])*i/n)}); /* 빨리 문질러도 건너뛰지 않게 */
-        if(tool!=='x')live.setAttribute('d',pathD(cur.p));
+        if(isText())sweep(e.clientX,e.clientY);
+        else if(tool==='x')eraseMark(e.clientX,e.clientY);
+        else live.setAttribute('d',pathD(cur.p));
       }else if(e.pointerId in touches){
         var dy=touches[e.pointerId]-e.clientY;touches[e.pointerId]=e.clientY;
         scrollBy({top:dy/ids().length,behavior:'instant'});
       }
     });
     function end(e){
-      if(cur&&cur.id===e.pointerId){var c=cur;drop();if(tool==='x'){if(erased)save()}else if(e.type==='pointerup')commit(c.p)}
+      if(cur&&cur.id===e.pointerId){var c=cur;drop();
+        if(isText()){if(e.type==='pointerup'&&c.range&&(pending=selected(c.range)))apply(tool[0],tool[2],true)}
+        else if(tool==='x'){if(erased)save()}else if(e.type==='pointerup')commit(c.p)}
       delete touches[e.pointerId];
     }
     layer.addEventListener('pointerup',end);layer.addEventListener('pointercancel',end);
@@ -197,18 +226,18 @@ var WFMarks=(function(){
     if(!blocks().length)return;
     try{var d=JSON.parse(localStorage.getItem(KEY));if(d)data={m:d.m||{},ink:d.ink||[]}}catch(e){}
     var g=document.createElement('div');g.className='mk-guide';
-    g.innerHTML='<span>글자를 드래그하거나 길게 눌러 선택하면 형광펜·밑줄을 칠 수 있습니다.</span><button id="mkClear">표시 모두 지우기</button>';
+    g.innerHTML='<span>화면 아래 <b>🖍️ 형광펜 · 밑줄 · 손글씨</b> 단추를 누르고, 색을 골라 글자 위를 문지르세요.</span><button id="mkClear">표시 모두 지우기</button>';
     root.insertBefore(g,root.firstChild);
     $('mkClear').onclick=function(){if(!confirm('이 페이지의 형광펜·밑줄·손글씨를 모두 지울까요? 되돌릴 수 없습니다.'))return;data={m:{},ink:[]};hist=[];blocks().forEach(paint);save()};
     pop=document.createElement('div');pop.className='mk-pop';pop.setAttribute('role','toolbar');pop.setAttribute('aria-label','형광펜과 밑줄');
-    pop.innerHTML=HL.map(function(c){return '<button data-f="h" data-v="'+c[0]+'" aria-label="'+c[1]+' 형광펜" title="'+c[1]+' 형광펜"><i style="background:'+({y:'#FFE45C',g:'#A9E8A4',p:'#FFB5D3'})[c[0]]+'"></i></button>'}).join('')+'<hr>'+
-      UL.map(function(c){return '<button data-f="u" data-v="'+c[0]+'" aria-label="'+c[1]+' 밑줄" title="'+c[1]+' 밑줄"><i class="u" style="border-color:'+({r:'#FF6B6D',b:'#6EA3FF',g:'#4CCB86'})[c[0]]+'">가</i></button>'}).join('')+
+    pop.innerHTML=HL.map(function(c){return '<button data-f="h" data-v="'+c[0]+'" aria-label="'+c[1]+' 형광펜" title="'+c[1]+' 형광펜"><i style="background:'+HEX.h[c[0]]+'"></i></button>'}).join('')+'<hr>'+
+      UL.map(function(c){return '<button data-f="u" data-v="'+c[0]+'" aria-label="'+c[1]+' 밑줄" title="'+c[1]+' 밑줄"><i class="u" style="border-color:'+HEX.u[c[0]]+'">가</i></button>'}).join('')+
       '<hr><button class="txt" data-f="all">지우기</button>';
     document.body.appendChild(pop);
     pop.addEventListener('pointerdown',function(){inPop=true;setTimeout(function(){inPop=false},700)});
     pop.addEventListener('mousedown',function(e){e.preventDefault()});
     pop.onclick=function(e){var b=e.target.closest('button');if(b)apply(b.dataset.f,b.dataset.v)};
-    document.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')mouseDown=true;if(tapMode&&!pop.contains(e.target))hide()});
+    document.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'&&!navigator.maxTouchPoints)mouseDown=true;if(tapMode&&!pop.contains(e.target))hide()});
     ['pointerup','pointercancel'].forEach(function(n){document.addEventListener(n,function(){mouseDown=false;later()})});
     document.addEventListener('selectionchange',later);
     root.addEventListener('click',function(e){
