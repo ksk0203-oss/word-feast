@@ -215,30 +215,3 @@ fab.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
 
 
 syncThumb();
-
-/* ---- 손바닥(hand) 이동: 데스크탑에서 마우스로 끌어 화면 이동 ---- */
-(function(){
-  if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
-  var barIn=document.querySelector('.bar-in');if(!barIn)return;
-  var g=document.createElement('div');g.className='tg';
-  var b=document.createElement('button');b.type='button';b.className='rate-btn hand-btn';b.id='handBtn';
-  b.textContent='✋ 손바닥';b.title='켜면 마우스로 끌어서 화면을 움직입니다 (단축키 H)';b.style.padding='0 12px';
-  g.appendChild(b);barIn.appendChild(g);
-  var on=false,drag=false,sx=0,sy=0;
-  function set(v){on=v;b.classList.toggle('on',on);document.documentElement.classList.toggle('hand-on',on);if(!on)end()}
-  function end(){drag=false;document.documentElement.classList.remove('hand-drag')}
-  b.onclick=function(){set(!on)};
-  document.addEventListener('keydown',function(e){
-    if(e.key&&e.key.toLowerCase()==='h'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||''))&&!e.target.isContentEditable)set(!on);
-  });
-  document.addEventListener('mousedown',function(e){
-    if(!on||e.button!==0||e.target.closest('button,a,input,select,textarea,.bar'))return;
-    drag=true;sx=e.clientX;sy=e.clientY;document.documentElement.classList.add('hand-drag');e.preventDefault();
-  });
-  document.addEventListener('mousemove',function(e){
-    if(!drag)return;
-    window.scrollBy({left:sx-e.clientX,top:sy-e.clientY,behavior:'instant'});sx=e.clientX;sy=e.clientY;
-  });
-  window.addEventListener('mouseup',end);
-  window.addEventListener('blur',end);
-})();
