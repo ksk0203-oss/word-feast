@@ -222,3 +222,6 @@ a.chip.off{opacity:.45;cursor:default}
 .card.pulse{animation:cardPulse 1.3s ease-out 1}
 @media(max-width:899px){.card{scroll-margin-top:150px}}
 @media(prefers-reduced-motion:reduce){.card.pulse{animation:none;outline:3px solid var(--c);outline-offset:2px}}
+/* 손바닥 이동 */
+.hand-on body,.hand-on body *:not(button):not(a):not(input){cursor:grab !important;-webkit-user-select:none;user-select:none}
+.hand-drag body,.hand-drag body *{cursor:grabbing !important}
