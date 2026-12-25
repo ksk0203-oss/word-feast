@@ -1641,5 +1641,444 @@
         ]
       }
     ]
+  },
+  {
+    "id": "greek-0103",
+    "week": "성탄절 후 두 번째 주일",
+    "scripture": "요한복음 1:1-18",
+    "verses": [
+      {
+        "num": "1:1",
+        "greek": "Ἐν ἀρχῇ* ἦν** ὁ λόγος,*** / καὶ ὁ λόγος ἦν πρὸς**** τὸν θεόν, / καὶ θεὸς ἦν ὁ λόγος.",
+        "summary": "한 처음에 말씀이 있었다. 그 말씀은 하나님과 함께 있었다. 그 말씀은 하나님이었다.",
+        "note": "*명.여격.여단 (ἀρχή처음, 시작), Ἐν ἀρχῇ한 처음에 **직.미완료.능.3단 (εἰμί이다, 있다) ***명.주.남단 (λόγος말, 말씀, 이성, 질서) ****전치사 (πρὸς~향하여)+대격, 방향+공간+관계",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "태초에 '말씀'이 계셨다. 그 '말씀'은 하나님과 함께 계셨다. 그 '말씀'은 하나님이셨다."
+          },
+          {
+            "label": "새한글",
+            "text": "처음에 말씀이 계셨다. 그 말씀은 하나님과 함께 계셨다. 하나님이셨다, 그 말씀은."
+          },
+          {
+            "label": "NIV",
+            "text": "In the beginning was the Word, and the Word was with God, and the Word was God."
+          },
+          {
+            "label": "KJV",
+            "text": "In the beginning was the Word, and the Word was with God, and the Word was God."
+          }
+        ]
+      },
+      {
+        "num": "1:2",
+        "greek": "οὗτος* ἦν / ἐν ἀρχῇ πρὸς τὸν θεόν.",
+        "summary": "그분은 한 처음에 하나님과 함께 있었다.",
+        "note": "*지시대명사.주.남단 (οὗτος이사람, 이것)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그는 태초에 하나님과 함께 계셨다."
+          },
+          {
+            "label": "새한글",
+            "text": "그분은 처음에 하나님과 함께 계셨다."
+          },
+          {
+            "label": "NIV",
+            "text": "He was with God in the beginning."
+          },
+          {
+            "label": "KJV",
+            "text": "The same was in the beginning with God."
+          }
+        ]
+      },
+      {
+        "num": "1:3",
+        "greek": "πάντα* δι’** αὐτοῦ ἐγένετο,*** / καὶ χωρὶς****αὐτοῦ ἐγένετο / οὐδὲ* ἕν.** / ὃ*** γέγονεν****",
+        "summary": "모든 것이 그분을 통하여 생겨났다. 그분 없이 ‘생겨난 것’은 하나도 없었다.",
+        "note": "*형(대명사적).주.중복 (πᾶς모든) **전치사 (διά+속격~을 통하여) ***직.2과.중(디포).3단 (γίνομαι생겨나다, 되다) ****전치사/부사 (χωρίς+속격~없이, 떠나서) *불변화사 (οὐδὲ~도 아니다, 없다), οὐ아니다+δέ그리고 **대명사(기수).주.중단 (εἷς하나) ***관계대명사.주.중단 (ὅς~한 것) ****직.2완료.능.3단 (γίνομαι생겨나다, 되다)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "모든 것이 그로 말미암아 창조되었으니, 그가 없이 창조된 것은 하나도 없다."
+          },
+          {
+            "label": "새한글",
+            "text": "모든 것이 그분을 통해 생겨났다. 생겨난 것 가운데 그분 없이 생겨난 것은 하나도 없었다."
+          },
+          {
+            "label": "NIV",
+            "text": "Through him all things were made; without him nothing was made that has been made."
+          },
+          {
+            "label": "KJV",
+            "text": "All things were made by him; and without him was not any thing made that was made."
+          }
+        ]
+      },
+      {
+        "num": "1:4",
+        "greek": "ἐν* αὐτῷ ζωὴ** ἦν, / καὶ ἡ ζωὴ ἦν τὸ φῶς*** / τῶν ἀνθρώπων·",
+        "summary": "그분 안에 생명이 있었다. 그 생명은 사람들의 빛이었다.",
+        "note": "*전치사 (ἐν+여격~안에) **명.주.여단 (ζωή생명, 살아있음) ***명.주.중단 (φῶς빛)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그에게서 생명을 얻었으니, 그 생명은 사람의 빛이었다."
+          },
+          {
+            "label": "새한글",
+            "text": "그분 안에 생명이 있었다. 그 생명은 사람들의 빛이었다."
+          },
+          {
+            "label": "NIV",
+            "text": "In him was life, and that life was the light of all mankind."
+          },
+          {
+            "label": "KJV",
+            "text": "In him was life; and the life was the light of men."
+          }
+        ]
+      },
+      {
+        "num": "1:5",
+        "greek": "καὶ τὸ φῶς ἐν τῇ σκοτίᾳ* φαίνει,** / καὶ ἡ σκοτία αὐτὸ οὐ κατέλαβεν.****",
+        "summary": "그 빛이 어둠 속에서 빛난다. 그러나 어둠은 그 빛을 이기지 못하였다.",
+        "note": "*명.여격.여단 (σκοτία어둠) **직.현.능.3단 (φαίνω빛나다, 빛을 비추다) ***직.2과.능.3단 (καταλαμβάνω붙잡다, 정복하다, 압도하다), κατά아래로, 대항하여+λαμβάνω잡다",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그 빛이 어둠 속에서 비치니, 어둠이 그 빛을 이기지 못하였다."
+          },
+          {
+            "label": "새한글",
+            "text": "그 빛이 어둠 속에서 빛나고 있다. 그 어둠은 빛을 눌러 이기지 못했다."
+          },
+          {
+            "label": "NIV",
+            "text": "The light shines in the darkness, and the darkness has not overcome it."
+          },
+          {
+            "label": "KJV",
+            "text": "And the light shineth in darkness; and the darkness comprehended it not."
+          }
+        ]
+      },
+      {
+        "num": "1:6",
+        "greek": "Ἐγένετο* ἄνθρωπος / ἀπεσταλμένος** παρὰ*** θεοῦ, / ὄνομα****αὐτῷ Ἰωάννης·",
+        "summary": "하나님으로부터 보냄 받은 사람이 나타났다. 그 사람의 이름은 요한이었다.",
+        "note": "*직.2과.중(디포).3단 γίνομαι(되다, 일어나다) **분.현완.수.주.남단 (ἀποστέλλω 보내다), ἀπό~로부터+στέλλω보내다 ***전치사 παρὰ+속격~부터 ****명.주.중단 (ὄνομα 이름)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "하나님께서 보내신 사람이 있었다. 그 이름은 요한이었다."
+          },
+          {
+            "label": "새한글",
+            "text": "어떤 사람이 나타났다. 하나님이 보내신 사람인데, 이름은 요한이다."
+          },
+          {
+            "label": "NIV",
+            "text": "There was a man sent from God whose name was John."
+          },
+          {
+            "label": "KJV",
+            "text": "There was a man sent from God, whose name was John."
+          }
+        ]
+      },
+      {
+        "num": "1:7",
+        "greek": "οὗτος ἦλθεν εἰς μαρτυρίαν*, / ἵνα** μαρτυρήσῃ*** περὶ**** τοῦ φωτός, / ἵνα πάντες* πιστεύσωσιν** / δι’*** αὐτοῦ.",
+        "summary": "이 사람은 증언하기 위하여 왔다. 이 사람은 빛에 관하여 증언하기 위하여 왔다. 모든 사람들이 그의 증언을 통하여 믿게 하기 위하여 왔다.",
+        "note": "*명.목.여단 (μαρτυρία 증언), εἰς+대격~을 위하여 **종속접속사 ἵνα+가정법~하도록, 하기 위하여 ***가.과.능.3단 (μαρτυρέω 증언하다) ****전치사 (περὶ+속격~관하여, 대하여) *형.주.남복 (πᾶς 모든) **직.과.능.3복(πιστεύω 신앙하다, 믿다) ***전치사 διά+속격~을 통하여",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그 사람은 그 빛을 증언하러 왔으니, 자기를 통하여 모든 사람을 믿게 하려는 것이었다."
+          },
+          {
+            "label": "새한글",
+            "text": "이 사람이 온 것은 증언하기 위해서였다. 그 빛에 대해 증언하여, 자기를 통해 모든 사람이 믿게 하려는 것이었다."
+          },
+          {
+            "label": "NIV",
+            "text": "He came as a witness to testify concerning that light, so that through him all might believe."
+          },
+          {
+            "label": "KJV",
+            "text": "The same came for a witness, to bear witness of the Light, that all men through him might believe."
+          }
+        ]
+      },
+      {
+        "num": "1:8",
+        "greek": "οὐκ ἦν* ἐκεῖνος** τὸ φῶς, / ἀλλ’ ἵνα μαρτυρήσῃ περὶ τοῦ φωτός.",
+        "summary": "그는 그 빛이 아니었다. 오롯이 그는 그 빛에 관하여 증언하도록 보냄 받은 사람이었다.",
+        "note": "*직.미완료.능.3단 (εἰμί 이다, 있다), οὐκ+ἦν~이 아니었다 **지시대명사.주.남단 (ἐκεῖνος 그, 그 사람)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그 사람은 빛이 아니었다. 그는 그 빛을 증언하러 왔을 따름이다."
+          },
+          {
+            "label": "새한글",
+            "text": "이 사람은 그 빛이 아니었다. 그 빛에 대해 증언하러 온 것이었다."
+          },
+          {
+            "label": "NIV",
+            "text": "He himself was not the light; he came only as a witness to the light."
+          },
+          {
+            "label": "KJV",
+            "text": "He was not that Light, but was sent to bear witness of that Light."
+          }
+        ]
+      },
+      {
+        "num": "1:9",
+        "greek": "Ἠν τὸ φῶς τὸ ἀληθινὸν* / ὃ φωτίζει** πάντα ἄνθρωπον / ἦν ἐρχόμενον*** εἰς τὸν κόσμον.",
+        "summary": "참 빛이 있었다. 그 빛이 모든 사람들을 비춘다. 그 빛은 세상 속으로 오고 있었다.",
+        "note": "*형.주.중단 (ἀληθινός참, 진실 된) **직.현.능.3단 (φωτίζω비추다, 빛을 비추다) ***분.현.중수(디포).주(목).남단 (ἔρχομαι오다, 가다)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "참 빛이 있었다. 그 빛이 세상에 와서 모든 사람을 비추고 있다."
+          },
+          {
+            "label": "새한글",
+            "text": "참빛이 계셨다. 그 빛이 사람마다 비추신다. 세상 속으로 오고 계셨던 것이다."
+          },
+          {
+            "label": "NIV",
+            "text": "The true light that gives light to everyone was coming into the world."
+          },
+          {
+            "label": "KJV",
+            "text": "That was the true Light, which lighteth every man that cometh into the world."
+          }
+        ]
+      },
+      {
+        "num": "1:10",
+        "greek": "Ἐν τῷ κόσμῳ* ἦν, / καὶ ὁ κόσμος δι’ αὐτοῦ ἐγένετο, / καὶ ὁ κόσμος αὐτὸν οὐκ ἔγνω.**",
+        "summary": "그분은 세상 속에 있었다. 세상은 그분을 통하여 생겨났다. 그러나 세상은 그분을 알지 못했다.",
+        "note": "*명.여격.남단 (κόσμος세상) **직.2과.능.3단 (γινώσκω알다, 이해하다, 깨닫다)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그는 세상에 계셨다. 세상이 그로 말미암아 생겨났는데도, 세상은 그를 알아보지 못하였다."
+          },
+          {
+            "label": "새한글",
+            "text": "세상 속에 그분이 계셨다. 세상은 그분을 통해 생겨났지만, 세상은 그분을 알아보지 못했다."
+          },
+          {
+            "label": "NIV",
+            "text": "He was in the world, and though the world was made through him, the world did not recognize him."
+          },
+          {
+            "label": "KJV",
+            "text": "He was in the world, and the world was made by him, and the world knew him not."
+          }
+        ]
+      },
+      {
+        "num": "1:11",
+        "greek": "εἰς τὰ ἴδια* ἦλθεν, / καὶ οἱ ἴδιοι** αὐτὸν οὐ παρέλαβον.***",
+        "summary": "그분은 자기 세상 안으로 왔다. 그러나 자기 사람들이 그분을 받아들이지 않았다.",
+        "note": "*형(대명사적).목.중복 (ἴδιος자기의, 자신의) **형(대명사적).주.남복 οἱ ἴδιοι자기사람들 ***직.2과.능.3복 (παραλαμβάνω받아들이다, 영접하다), παρά곁에, 가까이로+λαμβάνω받다",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그가 자기 땅에 오셨으나, 그의 백성은 그를 맞아들이지 않았다."
+          },
+          {
+            "label": "새한글",
+            "text": "그분 소유의 땅으로 그분이 오셨지만, 그분 자신의 사람들이 그분을 곁으로 모셔 들이지 않았다."
+          },
+          {
+            "label": "NIV",
+            "text": "He came to that which was his own, but his own did not receive him."
+          },
+          {
+            "label": "KJV",
+            "text": "He came unto his own, and his own received him not."
+          }
+        ]
+      },
+      {
+        "num": "1:12",
+        "greek": "ὅσοι* δὲ ἔλαβον αὐτόν, / ἔδωκεν** / ἐξουσίαν*** τέκνα θεοῦ γενέσθαι, / αὐτοῖς τοῖς πιστεύουσιν****εἰς τὸ ὄνομα αὐτοῦ,",
+        "summary": "그러나 그분을 받아들인 모든 사람들 곧 그분의 이름을 믿는 사람들에게, 그분께서 ‘하나님의 자녀가 되는 권리’ 주셨다.",
+        "note": "*관계대명사.주.남복 (ὅσος~하는 사람) **직.과.능.3단 (δίδωμι주다) ***명.목.여단 (ἐξουσία권세, 권리) ****분.현.능.여격.남복 (πιστεύω믿다)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그러나 그를 맞아들인 사람들, 곧 그 이름을 믿는 사람들에게는, 하나님의 자녀가 되는 특권을 주셨다."
+          },
+          {
+            "label": "새한글",
+            "text": "그러나 그분을 맞아들인 사람이라면 누구에게나 하나님의 자녀가 되는 자격을 주셨다. 곧 그분의 이름을 믿는 사람들에게는!"
+          },
+          {
+            "label": "NIV",
+            "text": "Yet to all who did receive him, to those who believed in his name, he gave the right to become children of God —"
+          },
+          {
+            "label": "KJV",
+            "text": "But as many as received him, to them gave he power to become the sons of God, even to them that believe on his name:"
+          }
+        ]
+      },
+      {
+        "num": "1:13",
+        "greek": "οἳ οὐκ ἐξ αἱμάτων* οὐδὲ / ἐκ θελήματος** σαρκὸς*** οὐδὲ / ἐκ θελήματος ἀνδρὸς**** / ἀλλ’* ἐκ θεοῦ ἐγεννήθησαν.**",
+        "summary": "그들은 혈통들로부터 난 것이 아니다. 육체의 뜻으로부터 난 것도 아니다. 남자의 뜻으로부터 난 것도 아니다. 오롯이 그들은 하나님께로부터 태어났다.",
+        "note": "*명.소.중복 (αἷμα혈통, 피) **명.소.중단 (θέλημα뜻, 바람) ***명.소.여단 (σάρξ살, 육체) ****명.소.남단 (ἀνήρ남자) *우위접속사 (ἀλλά그러나, 오히려, 오롯이) **(직.과.수.3복 γεννάω낳다, 태어나게 하다)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "이들은 혈통에서나, 육정에서나, 사람의 뜻에서 나지 아니하고, 하나님에게서 났다."
+          },
+          {
+            "label": "새한글",
+            "text": "이들은 혈통을 따라서나 몸의 뜻을 따라서나 남자의 뜻을 따라서가 아니라 하나님에게서 태어났다."
+          },
+          {
+            "label": "NIV",
+            "text": "children born not of natural descent, nor of human decision or a husband’s will, but born of God."
+          },
+          {
+            "label": "KJV",
+            "text": "Which were born, not of blood, nor of the will of the flesh, nor of the will of man, but of God."
+          }
+        ]
+      },
+      {
+        "num": "1:14",
+        "greek": "Καὶ ὁ λόγος σὰρξ ἐγένετο / καὶ ἐσκήνωσεν* ἐν ἡμῖν, / καὶ ἐθεασάμεθα** τὴν δόξαν αὐτοῦ, / δόξαν ὡς*** μονογενοῦς****παρὰ πατρός, / πλήρης* χάριτος καὶ ἀληθείας·**",
+        "summary": "그 말씀이, 육체가 되어 우리 가운데 장막을 치셨다. 우리는 그분의 영광을 보았다. 아버지로부터 홀로나신 분처럼 ‘은혜와 진리로 가득 찬’ 영광을 보았다.",
+        "note": "*직.과.능.3단 (σκηνόω장막을 치다, 거하다), σκηνή장막, 거처 **직.과.중(디포).1복 (θεάομαι보다, 관찰하다, 목격하다) ***종속접속사 (ὡς~처럼, 같은, ~로서) ****형(대명사적).소.남단 (μονογενής유일한, 하나뿐인), μόνος유일한, 홀로+γένος종류, 혈통, μόνος홀로+γεννάω낳다(γενητός생겨난, 만들어진) *형.주.남단 (πλήρης가득 찬, 충만한, 풍성한) **명.소여단 (χάρις 은혜, 은총, 호의, 사랑, 자비) ***명.소.여단 (ἀλήθεια진리, 참됨, 진실)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "그 말씀은 육신이 되어 우리 가운데 사셨다. 우리는 그의 영광을 보았다. 그것은 아버지께서 주신, 외아들의 영광이었다. 그는 은혜와 진리가 충만하였다."
+          },
+          {
+            "label": "새한글",
+            "text": "그 말씀이 사람 몸이 되어, 우리 가운데 거처를 두셨다. 우리가 그분의 영광을 바라보니, 아버지에게서 나신 하나뿐인 아들의 영광이었다. 은혜와 진리가 가득했다."
+          },
+          {
+            "label": "NIV",
+            "text": "The Word became flesh and made his dwelling among us. We have seen his glory, the glory of the one and only Son, who came from the Father, full of grace and truth."
+          },
+          {
+            "label": "KJV",
+            "text": "And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth."
+          }
+        ]
+      },
+      {
+        "num": "1:15",
+        "greek": "Ἰωάννης μαρτυρεῖ* περὶ αὐτοῦ / καὶ κέκραγεν** λέγων· / Οὗτος ἦν ὃν εἶπον· / Ὁ ὀπίσω*** μου ἐρχόμενος**** / ἔμπροσθέν* μου γέγονεν**, / ὅτι πρῶτός*** μου ἦν·",
+        "summary": "요한이 그분에 관하여 증언하며 외쳐서 말한다. “이분이 내가 말했던 그분이오. 그분은 내 뒤로 오시는 분인데 나보다 먼 앞에서 일어나신 분이오. 왜냐하면 그분은 나보다 먼저 처음부터 계셨기 때문이오.”",
+        "note": "*직.현.능.3단 (μαρτυρέω증언하다, 증거하다) **직.2완.능.3단 (κράζω외치다) ***전치사(부사) (ὀπίσω 뒤에서-공간적으로) ****분.현.수(디포).주.남단 (ἔρχομαι 오다, 가다 *전치사 (ἔμπροσθεν앞에, 면전에) **직.2완.능.3단 (γίνομαι되다, 일어나다) ***형(서수).주.남단 (πρῶτος첫째인, 처음인)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "(요한은 그에 대하여 증언하여 외쳤다. \"이분이 내가 말씀드린 바로 그분입니다. 내 뒤에 오시는 분이 나보다 앞서신 분이라고 말씀드린 것은, 이분을 두고 말한 것입니다. 그분은 사실 나보다 먼저 계신 분이기 때문입니다.\")"
+          },
+          {
+            "label": "새한글",
+            "text": "요한이 그분에 대해 증언한다. 그가 외쳤다. “이분이 내가 말한 그분입니다. ‘내 뒤에 오시는 분이 계신데, 나보다 앞서 계신 분이십니다. 나보다 훨씬 먼저 계셨기 때문입니다.’ 하고요.”"
+          },
+          {
+            "label": "NIV",
+            "text": "(John testified concerning him. He cried out, saying, “This is the one I spoke about when I said, ‘He who comes after me has surpassed me because he was before me.’”)"
+          },
+          {
+            "label": "KJV",
+            "text": "John bare witness of him, and cried, saying, This was he of whom I spake, He that cometh after me is preferred before me: for he was before me."
+          }
+        ]
+      },
+      {
+        "num": "1:16",
+        "greek": "ὅτι* ἐκ τοῦ πληρώματος αὐτοῦ / ἡμεῖς πάντες ἐλάβομεν,** / καὶ χάριν ἀντὶ*** χάριτος·",
+        "summary": "그런 까닭에 우리 모두는 그분의 가득함으로부터 ‘끝없는 은혜’를 받았다.",
+        "note": "*종속접속사(불변화사) (ὅτι왜냐하면, 까닭에), 이유 또는 내용 절을 이끎 **직.과.능.1복 (λαμβάνω받다) ***전치사 (ἀντί+속격~대신에, 맞대응하는)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "우리는 모두 그의 충만함에서 선물을 받되, 은혜에 은혜를 더하여 받았다."
+          },
+          {
+            "label": "새한글",
+            "text": "그분이 가득 가지신 것에서 우리는, 우리 모두는 은혜 위에 또 은혜를 받았다."
+          },
+          {
+            "label": "NIV",
+            "text": "Out of his fullness we have all received grace in place of grace already given."
+          },
+          {
+            "label": "KJV",
+            "text": "And of his fulness have all we received, and grace for grace."
+          }
+        ]
+      },
+      {
+        "num": "1:17",
+        "greek": "ὅτι ὁ νόμος* διὰ** Μωϋσέως ἐδόθη,*** / ἡ χάρις καὶ ἡ ἀλήθεια διὰ Ἰησοῦ Χριστοῦ ἐγένετο.",
+        "summary": "왜냐하면 율법은 모세를 통하여 주어졌으나, 은혜와 진리는 예수 그리스도를 통하여 생겨났기 때문이다.",
+        "note": "*명.주.남단 (νόμος율법, 모세의 율법) **전치사 (διὰ+속격~을 통하여, 말미암아) ***직.과.수.3단 (δίδωμι주다)",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "율법은 모세를 통하여 받았고, 은혜와 진리는 예수 그리스도로 말미암아 생겨났다."
+          },
+          {
+            "label": "새한글",
+            "text": "율법을 주신 것은 모세를 통해서이지만, 은혜와 진리를 누리게 하신 것은 예수 그리스도를 통해서이다."
+          },
+          {
+            "label": "NIV",
+            "text": "For the law was given through Moses; grace and truth came through Jesus Christ."
+          },
+          {
+            "label": "KJV",
+            "text": "For the law was given by Moses, but grace and truth came by Jesus Christ."
+          }
+        ]
+      },
+      {
+        "num": "1:18",
+        "greek": "θεὸν οὐδεὶς* ἑώρακεν** / πώποτε·*** / μονογενὴς****θεὸς / ὁ ὢν* εἰς τὸν κόλπον** τοῦ πατρὸς / ἐκεῖνος ἐξηγήσατο.***",
+        "summary": "여태껏 아무도 하나님을 보았던 사람은 없다. 그러나 홀로 나신 하나님 곧 아버지의 품안에 계신 바로 그분께서 스스로를 나타내셨다.",
+        "note": "*부정대명사 (οὐδεὶς아무도~않다, 아무것도 없다), οὐ아니다+εἷς하나, 한사람 **직.현완.능.3단 (ὁράω보다, 바라보다) ***부사 (πώποτε어느 때라도, 지금까지 한번도), πώ언제, 어느 때?+ποτε언젠가 ****형(대명사적).소.남단 (μονογενής유일한, 하나뿐인), ὁ μονογενὴς υἱός 홀로 나신 아들(어떤 사본) *분.현.능.주.남단 (εἰμί이다, 있다) **명.목.남단 (κόλπος품, 가슴, 앞가슴) ***직.과.중(디포).3단 (ἐξηγέομαι나타내다, 드러내다, 설명하다), ἐξ밖으로, 밖으로부터+ἡγέομαι이끌다, 인도하다 ※모세가 하나님을 마주대함 : 출애굽기 33:11 얼굴과 얼굴을 마주하여, 민수기 12:6-8 입과 입으로 직접 대화, 신명기 34:10 여호와께서 모세를 얼굴과 얼굴을 마주하여 아셨다",
+        "translations": [
+          {
+            "label": "새번역",
+            "text": "일찍이, 하나님을 본 사람은 아무도 없다. 아버지의 품속에 계신 외아들이신 하나님께서 하나님을 알려주셨다."
+          },
+          {
+            "label": "새한글",
+            "text": "하나님을 뵌 사람은 여태껏 하나도 없었다. 그러나 하나뿐인 아들이신 하나님, 곧 아버지 품속에 계신 바로 그분이 자세히 알려 주셨다."
+          },
+          {
+            "label": "NIV",
+            "text": "No one has ever seen God, but the one and only Son, who is himself God and is in closest relationship with the Father, has made him known."
+          },
+          {
+            "label": "KJV",
+            "text": "No man hath seen God at any time, the only begotten Son, which is in the bosom of the Father, he hath declared him."
+          }
+        ]
+      }
+    ]
   }
 ]
