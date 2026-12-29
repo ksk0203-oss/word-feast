@@ -24,7 +24,18 @@ var WFMarks=(function(){
   function blocks(){return [].slice.call(root.querySelectorAll('[data-k]'))}
   function find(k){return blocks().filter(function(b){return b.dataset.k===k})[0]}
   function save(){if(navigator.storage&&navigator.storage.persist&&!save.asked){save.asked=1;navigator.storage.persist().catch(function(){})}
-    try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){say('이 브라우저에서는 표시를 저장할 수 없습니다.')}guide()}
+    /* 들어온 표시를 아직 다시 그리지 못한 채 저장하면, 저장된 것과 합쳐서 덮어쓰지 않게 한다 */
+    if(stale&&window.WFSync){try{data=WFSync.merge3(WFSync.clean(data),WFSync.clean(JSON.parse(localStorage.getItem(KEY))),loaded)}catch(e){}}
+    try{localStorage.setItem(KEY,JSON.stringify(data));if(window.WFSync){loaded=WFSync.clean(data);stale=false;WFSync.changed(KEY)}}catch(e){say('이 브라우저에서는 표시를 저장할 수 없습니다.')}guide()}
+  /* 다른 기기의 표시가 들어오면 다시 읽어 그린다. 글을 고르는 중이거나 메모 창이 열려 있으면 끝난 뒤에 한다 */
+  var stale=false,loaded=null;
+  function reload(){
+    if(pending||document.querySelector('.mk-sheet')){stale=true;return}
+    stale=false;
+    try{var d=JSON.parse(localStorage.getItem(KEY));loaded=window.WFSync?WFSync.clean(d):null;data=d?{m:d.m||{},ink:d.ink||[],n:d.n||[]}:{m:{},ink:[],n:[]}}catch(e){return}
+    hist=[];blocks().forEach(paint);guide();
+  }
+  addEventListener('wfsync',function(e){if(KEY&&root&&e.detail&&e.detail.keys.indexOf(KEY)>=0){reload();if(!stale)say('다른 기기의 표시를 반영했습니다.')}});
 
   /* ---- 형광펜·밑줄 ---- */
   /* 원문이 고쳐졌으면 같은 글귀를 찾아간다. 없거나 여러 곳이면 표시하지 않는다(기록은 남음) */
@@ -132,7 +143,7 @@ var WFMarks=(function(){
       var c=e.target.closest('button');if(!c)return;
       var x=a.value.trim(),f=c.dataset.a;
       if(f==='del'&&!confirm('이 메모를 삭제할까요?'))return;
-      w.remove();
+      w.remove();setTimeout(function(){if(stale)reload()},0);
       if(f==='no'||(f==='ok'&&!x&&!q))return;
       snap();
       if(f==='del'||!x)data.n=data.n.filter(function(o){return o!==q});
@@ -142,7 +153,7 @@ var WFMarks=(function(){
     };
     document.body.appendChild(w);a.focus();
   }
-  function hide(){pending=null;tapMode=false;pop.classList.remove('show');document.body.classList.remove('marking')}
+  function hide(){pending=null;tapMode=false;pop.classList.remove('show');document.body.classList.remove('marking');if(stale)setTimeout(reload,0)}
   function check(){
     if(mouseDown||inPop||inkOn)return;
     var s=selected();
@@ -338,7 +349,7 @@ var WFMarks=(function(){
   function init(key,scope,tag){
     KEY=key;root=scope;if(tag)tag(root);
     if(!blocks().length)return;
-    try{var d=JSON.parse(localStorage.getItem(KEY));if(d)data={m:d.m||{},ink:d.ink||[],n:d.n||[]}}catch(e){}
+    try{var d=JSON.parse(localStorage.getItem(KEY));if(d)data={m:d.m||{},ink:d.ink||[],n:d.n||[]};if(window.WFSync)loaded=WFSync.clean(d)}catch(e){}
     pop=document.createElement('div');pop.className='mk-pop';pop.setAttribute('role','toolbar');pop.setAttribute('aria-label','형광펜과 밑줄');
     pop.innerHTML='<button class="mk-peek" data-f="note"></button>'+HL.map(function(c){return '<button data-f="h" data-v="'+c[0]+'" aria-label="'+c[1]+' 형광펜" title="'+c[1]+' 형광펜"><i style="background:'+HEX.h[c[0]]+'"></i></button>'}).join('')+'<hr>'+
       UL.map(function(c){return '<button data-f="u" data-v="'+c[0]+'" aria-label="'+c[1]+' 밑줄" title="'+c[1]+' 밑줄"><i class="u" style="border-color:'+HEX.u[c[0]]+'">가</i></button>'}).join('')+

@@ -5,59 +5,13 @@
   var KIND={gr:'헬라어',sum:'풀이',note:'문법'},KO=['gr','sum','note'];
   var FILTERS=[['all','전체'],['h:y','노랑'],['h:g','초록'],['h:p','분홍'],['u','밑줄'],['n','메모']];
 
-  /* ---- 읽기·검사 ---- */
-  function num(v,lo,hi){return typeof v==='number'&&isFinite(v)&&v>=lo&&v<=hi}
-  function str(v,max){return typeof v==='string'&&v.length>0&&v.length<=max}
-  /* 불러온 파일은 믿지 않고, 아는 모양의 값만 골라 새로 만든다 */
-  function clean(d){
-    var o={m:{},ink:[],n:[]};if(!d||typeof d!=='object')return o;
-    Object.keys(d.m&&typeof d.m==='object'?d.m:{}).forEach(function(k){
-      if(k.length>60||k==='__proto__'||!Array.isArray(d.m[k]))return;
-      var a=d.m[k].filter(function(r){return r&&num(r.s,0,1e6)&&str(r.t,1e5)}).map(function(r){
-        var q={s:r.s,t:r.t};if(/^[ygp]$/.test(r.h))q.h=r.h;if(/^[rbg]$/.test(r.u))q.u=r.u;return q}).filter(function(r){return r.h||r.u});
-      if(a.length)o.m[k]=a.sort(function(x,y){return x.s-y.s});
-    });
-    (Array.isArray(d.ink)?d.ink:[]).forEach(function(s){
-      if(s&&str(s.k,60)&&num(s.x,-1e3,1e3)&&num(s.y,-1e3,1e3)&&/^[krb]$/.test(s.c)&&num(s.w,0,5)&&Array.isArray(s.p)&&s.p.length&&
-        s.p.every(function(p){return Array.isArray(p)&&p.length===2&&num(p[0],-1e4,1e4)&&num(p[1],-1e4,1e4)}))o.ink.push({k:s.k,x:s.x,y:s.y,c:s.c,w:s.w,p:s.p});
-    });
-    (Array.isArray(d.n)?d.n:[]).forEach(function(q){
-      if(q&&str(q.k,60)&&num(q.s,0,1e6)&&str(q.t,1e5)&&str(q.x,1e5)&&str(q.i,40))o.n.push({i:q.i,k:q.k,s:q.s,t:q.t,x:q.x,d:num(q.d,0,1e14)?q.d:0});
-    });
-    return o;
-  }
-  function empty(d){return !d.ink.length&&!d.n.length&&!Object.keys(d.m).length}
+  /* ---- 읽기·검사·합치기는 sync.js와 같이 쓴다 ---- */
+  var clean=WFSync.clean,empty=WFSync.empty,merge=WFSync.merge;
   function load(){
     var all={};
     for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!RE.test(k))continue;
       try{var d=clean(JSON.parse(localStorage.getItem(k)));if(!empty(d))all[k]=d}catch(e){}}
     return all;
-  }
-
-  /* ---- 합치기: 이 기기의 표시를 우선하고, 없는 것만 더한다 ---- */
-  function merge(a,b){
-    var o={m:{},ink:a.ink.slice(),n:a.n.slice()};
-    Object.keys(a.m).forEach(function(k){o.m[k]=a.m[k]});
-    Object.keys(b.m).forEach(function(k){
-      if(!o.m[k]){o.m[k]=b.m[k];return}
-      var c=[];
-      o.m[k].forEach(function(r){for(var i=0;i<r.t.length;i++)c[r.s+i]={t:r.t[i],h:r.h,u:r.u}});
-      b.m[k].forEach(function(r){
-        for(var i=0;i<r.t.length;i++)if(c[r.s+i]&&c[r.s+i].t!==r.t[i])return; /* 원문이 서로 다르면 건너뛴다 */
-        for(i=0;i<r.t.length;i++){var x=c[r.s+i]||(c[r.s+i]={t:r.t[i]});x.h=x.h||r.h;x.u=x.u||r.u}
-      });
-      var out=[],l=null;
-      for(var i=0;i<c.length;i++){var x=c[i];if(!x){l=null;continue}
-        if(l&&l.h===x.h&&l.u===x.u)l.t+=x.t;else out.push(l={s:i,t:x.t,h:x.h,u:x.u})}
-      o.m[k]=out;
-    });
-    var ink={};o.ink.forEach(function(s){ink[JSON.stringify(s)]=1});
-    b.ink.forEach(function(s){if(!ink[JSON.stringify(s)])o.ink.push(s)});
-    b.n.forEach(function(q){
-      var same=o.n.filter(function(z){return z.i===q.i})[0];
-      if(!same)o.n.push(q);else if(q.d>same.d)o.n[o.n.indexOf(same)]=q; /* 같은 메모는 나중에 고친 쪽 */
-    });
-    return o;
   }
 
   /* ---- 목록 ---- */
@@ -161,7 +115,7 @@
       try{
         Object.keys(j.pages).forEach(function(k){
           if(!RE.test(k))return;var d=clean(j.pages[k]);if(empty(d))return;
-          before[k]=localStorage.getItem(k);localStorage.setItem(k,JSON.stringify(mine[k]?merge(mine[k],d):d));n++;
+          before[k]=localStorage.getItem(k);localStorage.setItem(k,JSON.stringify(mine[k]?merge(mine[k],d):d));n++;WFSync.changed(k);
         });
       }catch(e){ /* 저장 공간이 모자라면 모두 원래대로 */
         Object.keys(before).forEach(function(k){try{before[k]===null?localStorage.removeItem(k):localStorage.setItem(k,before[k])}catch(x){}});
@@ -178,4 +132,51 @@
     if(Object.keys(load()).some(function(k){return /sermon/.test(k)}))return get('data/sermons.json').then(function(s){sermons=s;build();render()});
   }).catch(function(){});
   addEventListener('pageshow',function(e){if(e.persisted){build();render()}});
+  addEventListener('wfsync',function(e){if(e.detail.keys.length){build();render();if(!sermons&&Object.keys(load()).some(function(k){return /sermon/.test(k)}))get('data/sermons.json').then(function(s){sermons=s;build();render()},function(){})}showSync()});
+
+  /* ---- 기기 연동 ---- */
+  var shown=false;
+  function ago(t){if(!t)return '';var s=Math.round((Date.now()-t)/1000);return s<60?'방금':s<3600?Math.floor(s/60)+'분 전':new Date(t).toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})}
+  function showSync(){
+    var c=WFSync.code(),st=WFSync.status(),box=$('syOn');
+    $('syOff').hidden=!!c;box.hidden=!c;if(!c)return;
+    $('syCode').textContent=shown?WFSync.pretty(c):c.slice(0,5)+'-•••••-•••••-•••••';
+    $('syShow').textContent=shown?'코드 숨기기':'코드 보기';
+    $('syState').textContent=st.state==='busy'?'맞추는 중…':st.state==='err'?'연결하지 못했습니다. 인터넷 연결을 확인해 주세요. 표시는 이 기기에 저장되어 있다가 연결되면 맞춰집니다.':
+      st.state==='wait'?'인터넷이 끊겨 있습니다. 연결되면 맞춰집니다.':st.last?'연동 중 · 마지막으로 맞춘 때: '+ago(st.last):'연동 중';
+  }
+  function start(c,fresh){
+    var p=WFSync.connect(c);if(!p){toast('연동 코드가 올바르지 않습니다. 20자리를 확인해 주세요.');return}
+    shown=!!fresh;showSync();
+    Promise.resolve(p).then(function(){
+      var st=WFSync.status();showSync();
+      if(st.state==='err')return;
+      toast(fresh?'연동을 켰습니다. 이 코드를 다른 기기에 넣어 주세요.':Object.keys(load()).length?'연결했습니다. 표시를 맞췄습니다.':'연결했습니다. 아직 이 코드로 저장된 표시가 없습니다. 코드를 다시 확인해 주세요.');
+    });
+  }
+  function link(){return location.origin+location.pathname+'#sync='+WFSync.code()}
+  $('syNew').onclick=function(){start(WFSync.create(),true)};
+  $('syEnter').onclick=function(){$('syForm').hidden=false;$('syInput').focus()};
+  $('syGo').onclick=function(){start($('syInput').value,false)};
+  $('syInput').onkeydown=function(e){if(e.key==='Enter')start(this.value,false)};
+  $('syShow').onclick=function(){shown=!shown;showSync()};
+  $('syCopy').onclick=function(){copy(WFSync.pretty(WFSync.code()))};
+  $('syLink').onclick=function(){
+    if(navigator.share&&navigator.maxTouchPoints)navigator.share({title:'말씀잔치 기기 연동',url:link()}).catch(function(e){if(e.name!=='AbortError')copy(link())});
+    else copy(link());
+  };
+  $('syNow').onclick=function(){WFSync.run().then(showSync);showSync()};
+  $('syOffBtn').onclick=function(){
+    if(!confirm('이 기기의 연동을 끌까요?\n이 기기에 있는 표시는 그대로 남고, 다른 기기와 더 이상 맞추지 않습니다.'))return;
+    WFSync.disconnect();shown=false;showSync();toast('연동을 껐습니다.');
+  };
+  /* 연결 링크(#sync=코드)로 들어온 경우 */
+  (function(){
+    var m=/[#&]sync=([\w-]+)/.exec(location.hash);if(!m)return;
+    history.replaceState(null,'',location.pathname+location.search);
+    var c=WFSync.norm(m[1]);if(!WFSync.valid(c)){toast('연결 링크가 올바르지 않습니다.');return}
+    if(WFSync.code()===c){toast('이미 이 코드로 연동되어 있습니다.');return}
+    if(confirm((WFSync.code()?'지금 연동을 다른 코드로 바꿀까요?':'이 기기를 연동할까요?')+'\n연동하면 이 기기의 표시와 다른 기기의 표시가 합쳐집니다.'))start(c,false);
+  })();
+  showSync();setInterval(showSync,15000);
 })();
