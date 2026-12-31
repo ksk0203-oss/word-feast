@@ -149,8 +149,8 @@ button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit
 .greek-note{font-size:calc(13px*var(--fs));line-height:1.75;color:var(--mute);margin-bottom:12px;text-align:left}
 .trans-block{border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:8px}
 .trans-row{display:flex;align-items:baseline;gap:10px}
-.trans-label{flex:none;min-width:42px;font-size:calc(11.5px*var(--fs));font-weight:800;color:var(--c);letter-spacing:.04em}
-.trans-text{font-size:calc(14px*var(--fs));line-height:1.75;color:var(--body);text-align:left}
+.trans-label{flex:none;min-width:46px;font-size:calc(12.5px*var(--fs));font-weight:800;color:var(--c);letter-spacing:.04em}
+.trans-text{font-size:calc(15px*var(--fs));line-height:1.75;color:var(--body);text-align:left}
 .g-credit{margin-top:22px;font-size:12px;line-height:1.7;color:var(--mute);text-align:left}
 @media(max-width:768px){
   .greek-summary{text-align:left;font-size:calc(16.5px*var(--fs));line-height:2.05}
